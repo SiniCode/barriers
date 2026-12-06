@@ -1,26 +1,24 @@
-import { useEffect, useState } from 'react'
-import { CssBaseline, Container, Typography, Button } from '@mui/material'
+import { Routes, Route } from 'react-router'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import PrinciplePage from './pages/PrinciplePage.jsx'
+import NotFound from './pages/NotFound.jsx'
+import principles from './failures/index.js'
 
-function App() {
-  const [message, setMessage] = useState('Loading...')
-
-  useEffect(() => {
-    fetch('/api/hello')
-      .then((res) => res.json())
-      .then((data) => setMessage(data.message))
-      .catch(() => setMessage('Could not reach the backend'))
-  }, []);
-
-  return (
-    <>
-      <CssBaseline />
-      <Container sx={{ mt: 4 }}>
-        <Typography variant="h3" gutterBottom>Barriers</Typography>
-        <Typography sx={{ mb: 2 }}>{message}</Typography>
-        <Button variant="contained">Hello MUI</Button>
-      </Container>
-    </>
-  )
-}
+const App = () => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route index element={<Home />} />
+      {principles.map((principle) => (
+        <Route
+          key={principle.path}
+          path={principle.path}
+          element={<PrinciplePage principle={principle} />}
+        />
+      ))}
+      <Route path="*" element={<NotFound />} />
+    </Route>
+  </Routes>
+)
 
 export default App

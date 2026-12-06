@@ -1,0 +1,159 @@
+# Barriers
+
+A website that demonstrates WCAG 2.2 failures (levels A and AA) on purpose. There is a home page
+and one page per WCAG principle: Perceivable, Operable, Understandable and Robust. Each page shows
+failures by success criterion, and each failure can be switched between a failing and a fixed version.
+
+## The main rule
+
+**Every failure is intentional, and everything else must meet WCAG 2.2 A and AA.**
+
+- A failure must stay inside its own example box (the `data-failure` box in `FailureDemo`). It must
+  not leak into the shell (navigation, page text, toggles, links) or stop users from using the rest
+  of the page.
+- The fixed version of an example must fully pass, and should show the idiomatic MUI way.
+- When changing the shell, check keyboard use, focus visibility, screen reader output, zoom and
+  reflow (320px width), text spacing, forced colors and reduced motion.
+- Strictly, a page that contains a failure does not conform to WCAG. The home page says this openly.
+
+## Safety rules for examples
+
+- Never build real flashing content (2.3.1 Three Flashes). Describe it or use a static illustration.
+- Audio (1.4.2) and moving content (2.2.2) start only after the user presses a button, and can be stopped.
+- A keyboard trap (2.1.2) must be entered on purpose and must release the user (a timeout or a
+  documented key).
+- Reduced motion is applied site-wide in the theme. An example that must animate to show its
+  failure has to decide deliberately whether to respect `prefers-reduced-motion`.
+
+## Structure
+
+Frontend: React + Vite + MUI + React Router, in `frontend/`. The Express backend in `backend/` is
+not used by the frontend yet. It may be useful later for examples like server-side form errors
+(3.3.1) or session timeouts (2.2.1).
+
+```
+frontend/src/
+  failures/      One data file per principle: path, name, summary, intro, failures[]
+    index.js     The list of principles; drives routes, navigation and the home page
+  examples/      The MUI example components used by the failure data (one per file)
+  components/
+    Layout.jsx       Skip link, app bar with main navigation, <main>, focus on route change
+    Page.jsx         Sets document.title and renders the page's <h1> (id="page-title")
+    FailureDemo.jsx  Renders one failure: heading, description, how to test, note,
+                     failing/fixed toggle, example box, link to W3C Understanding page
+    ExampleFrame.jsx iframe for examples that need a document of their own
+  pages/         Home, PrinciplePage (generic), NotFound
+  theme.js       MUI theme: colors, focus ring, forced colors, reduced motion
+```
+
+### Adding a failure
+
+1. Create the example component in `src/examples/`. It takes a prop that switches between the
+   failing and fixed version.
+2. Add an entry to the `failures` array of the principle in `src/failures/`:
+
+```jsx
+{
+  id: 'keyboard',                 // unique, used for the heading id
+  sc: '2.1.1',
+  title: 'Keyboard',
+  level: 'A',
+  description: '...',             // what is broken and why it is a barrier
+  howToTest: '...',               // how the user can experience the failure
+  understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html',
+  note: '...',                    // optional, e.g. other criteria the example also fails
+  Broken: () => <RollDieExample broken />,
+  Fixed: () => <RollDieExample broken={false} />,
+}
+```
+
+No layout code needs to change. Example components live in their own files (not in the failure
+data files) so that Vite fast refresh works and oxlint gives no warnings.
+
+### Examples built with MUI
+
+Examples use MUI components, broken by props or styles (e.g. an `IconButton` without `aria-label`,
+a `Box` with `onClick` styled like a `Button`, a `Chip` used as a toggle without `aria-pressed`).
+MUI adds a lot of accessibility by default, so check the rendered HTML and the browser's
+accessibility tree to confirm the failure is exactly what the description says. A failing example
+must look the same as the fixed one in normal and forced-colors mode, unless looking different is
+the point.
+
+### Whole-page criteria
+
+Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled, 2.4.1
+Bypass Blocks, 1.3.4 Orientation, 1.4.10 Reflow, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
+a box. Use `ExampleFrame` with a `srcDoc` document, which has its own `<html lang>` and `<title>`.
+`ExampleFrame`:
+
+- has a required `title`, announced by screen readers
+- is not a tab stop (`tabIndex={-1}`). Focus would land on the framed document and the title
+  would not be announced, so it would be a silent tab stop.
+- fits its content height (measured from the same-origin srcdoc document), so it never needs
+  scrolling, which would otherwise require it to be focusable
+- uses `box-sizing: content-box`, because the measured height is the content area only
+
+If a frame ever contains focusable content, revisit `tabIndex` and add a visible focus indicator
+for the frame. CSS `:focus` on the iframe element does not work for this in Chrome or Firefox.
+
+## Design decisions (theme.js)
+
+- **Primary color** is the favicon purple `#3F196B` (13.4:1 with white). Text on purple is white.
+  `primary.light` `#6428A9` (8.7:1 with white) is used for hover: the text color of page links
+  (`MuiLink` in the theme), and the background of navigation buttons (white text, set in
+  `Layout.jsx`), of the selected toggle and of the pressed (filled primary) chip. An unpressed (outlined
+  primary) chip gets `lavender` `#E2D6EF` on hover (purple text 9.7:1), because MUI's 4% tint is
+  barely visible. MUI 9 has no combined classes like `MuiChip-filledPrimary`: join
+  `.MuiChip-filled.MuiChip-colorPrimary` instead. Never use it as text on the purple app bar (1.55:1).
+- **Example box borders:** `failing.main` vermilion `#CB4B0B` (4.6:1 with white) and `fixed.main`
+  teal `#0F8085` (4.7:1). Both pass 1.4.11 as borders and 1.4.3 as normal-size text. Warm
+  orange-red against cool blue-green keeps the red/green meaning for people who see color and
+  stays distinguishable with protanopia, deuteranopia and tritanopia (simulated CIELAB ΔE 57, 73
+  and 108). Pure greens are too close to red for protanopes. Both colors are close to the 4.5:1
+  limit, so don't make them lighter. With no color vision the borders look alike; the "Failing
+  example" and "Fixed example" headings carry the difference. MUI's `error` and `success` colors
+  are left unchanged.
+- **Focus ring:** one shared style, 3px solid purple with a 2px offset, for MUI buttons
+  (`.Mui-focusVisible`) and links (`a:focus-visible`, excluding links rendered as MUI buttons). The
+  navigation buttons on the purple app bar override it to `currentColor` (white). Don't use
+  `currentColor` elsewhere: contained buttons have white text, so the ring would be invisible.
+- **No focus ripple:** `disableFocusRipple` is a default prop for every MUI component that has it.
+  The click ripple is kept.
+- **Toggle selected state** is purple with white text. MUI's default (about 1.2:1) fails
+  1.4.11 Non-text Contrast.
+- **Forced colors:** the selected toggle uses `Highlight`/`HighlightText`, contained buttons get a
+  `ButtonText` border, and the app bar has a transparent bottom border.
+- **Reduced motion:** ripples hidden, transitions and animations made instant.
+- **Long words wrap** (`overflow-wrap: break-word` on body) for 1.4.10 Reflow.
+- **Plain objects in theme style overrides** where possible. Use constants (e.g. `purple`) instead
+  of theme functions in `MuiCssBaseline`.
+
+## Code style
+
+- No semicolons at line ends.
+- Arrow functions only (`const Foo = () => ...`), no `function` declarations.
+- Check before finishing: `grep -rnE ';\s*$|\bfunction\b' frontend/src`
+
+## Commands
+
+In `frontend/`:
+
+- `npm run dev` starts the dev server (proxies `/api` to the backend on port 3001)
+- `npm run lint` runs oxlint
+- `npm run build` makes a production build
+
+In `backend/`: `npm run dev`.
+
+The user checks the UI in the browser themselves (Chrome and Firefox, keyboard and screen reader).
+Don't try to open a browser; describe what to check instead.
+
+## Status and next steps
+
+- Done: the shell, and one example per principle: 1.1.1, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+  is obsolete and was removed in WCAG 2.2.)
+- Next: automated tests with Playwright and `@axe-core/playwright`. They should assert zero
+  violations outside `[data-failure]` boxes, and that each failing example triggers the expected
+  violation. Automated tools find only part of the issues, so manual testing is still needed.
+- Later: more failures per principle, especially the criteria new in 2.2 (2.4.11, 2.5.7, 2.5.8,
+  3.2.6, 3.3.7, 3.3.8). Maybe `prefers-contrast` and dark mode, but every example would then have
+  to fail or pass in both modes.
