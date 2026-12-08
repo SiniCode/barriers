@@ -1,4 +1,5 @@
 import PasswordField from '../examples/PasswordField.jsx'
+import HotTakesPoll from '../examples/HotTakesPoll.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -21,6 +22,22 @@ const perceivable = {
         'A button without a name also fails 4.1.2 Name, Role, Value. One defect often fails several success criteria.',
       Broken: () => <PasswordField withLabel={false} />,
       Fixed: () => <PasswordField withLabel />,
+    },
+    {
+      id: 'info-and-relationships',
+      sc: '1.3.1',
+      title: 'Info and Relationships',
+      level: 'A',
+      description:
+        'Each question is shown as text above its Yes and No radio buttons and its Clear answer button, but it is not linked to them in the code. Sighted users see which question the buttons belong to. A screen reader announces only "Yes, radio button", "No, radio button" and "Clear answer, button", twice, without the question, so a screen reader user cannot tell which hot take they are answering or clearing.',
+      howToTest:
+        'With a screen reader running, move through the example with the Tab key and listen. Use the arrow keys to move between Yes and No. In the fixed version the screen reader announces the question when focus enters each radio group, and the Clear answer buttons are announced as "Clear answer to: Is a hot dog a sandwich?" and "Clear answer to: Does pineapple belong on pizza?". You can also inspect the radio groups and buttons in the accessibility panel of your browser\'s developer tools: in the failing version the groups have no name. The answers are not saved or sent anywhere.',
+      screenReaderModes: true,
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html',
+      note:
+        'Automated checkers such as axe usually miss this failure, because every radio button and button has a name of its own. They cannot tell that the name makes no sense without the question. The fixed version uses the MUI FormLabel with an id, aria-labelledby on the RadioGroup, and the question as visually hidden text inside the button. Many auditors would also report the identical button names under 2.4.6 Headings and Labels.',
+      Broken: () => <HotTakesPoll linked={false} />,
+      Fixed: () => <HotTakesPoll linked />,
     },
   ],
 }

@@ -38,6 +38,7 @@ frontend/src/
   examples/      The MUI example components used by the failure data (one per file)
   components/
     Layout.jsx       Skip link, app bar with main navigation, <main>, focus on route change
+                     (the <h1>, or the element named by the #hash, which needs tabIndex -1)
     Page.jsx         Sets document.title and renders the page's <h1> (id="page-title")
     FailureDemo.jsx  Renders one failure: heading, description, how to test, note,
                      failing/fixed toggle, example box, link to W3C Understanding page
@@ -62,6 +63,8 @@ frontend/src/
   howToTest: '...',               // how the user can experience the failure
   understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html',
   note: '...',                    // optional, e.g. other criteria the example also fails
+  screenReaderModes: true,        // optional: for controls used with arrow keys, adds a sentence
+                                  // to howToTest linking to browse/focus mode help on the home page
   Broken: () => <RollDieExample broken />,
   Fixed: () => <RollDieExample broken={false} />,
 }
@@ -117,6 +120,9 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   (`.Mui-focusVisible`) and links (`a:focus-visible`, excluding links rendered as MUI buttons). The
   navigation buttons on the purple app bar override it to `currentColor` (white). Don't use
   `currentColor` elsewhere: contained buttons have white text, so the ring would be invisible.
+- **Labelled checkboxes, radios and switches** (`FormControlLabel`) get the focus ring around the
+  control and its label together (`:has(.Mui-focusVisible)`), and the control's own ring is
+  removed. Otherwise the 2px offset ring overlaps the label text.
 - **No focus ripple:** `disableFocusRipple` is a default prop for every MUI component that has it.
   The click ripple is kept.
 - **Toggle selected state** is purple with white text. MUI's default (about 1.2:1) fails
@@ -149,8 +155,10 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and one example per principle: 1.1.1, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
+- In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
+  (audio and video) is skipped for now, because it needs media files.
 - Next: automated tests with Playwright and `@axe-core/playwright`. They should assert zero
   violations outside `[data-failure]` boxes, and that each failing example triggers the expected
   violation. Automated tools find only part of the issues, so manual testing is still needed.

@@ -50,16 +50,20 @@ const SkipLink = () => (
 )
 
 // After client-side navigation, move focus to the new page's <h1> so that
-// keyboard and screen reader users notice the page changed.
+// keyboard and screen reader users notice the page changed. A link to a section
+// (e.g. /#screen-readers) moves focus to that section's heading instead, which needs
+// tabIndex -1. Focusing also scrolls the target into view.
 const useFocusOnNavigation = () => {
-  const { pathname } = useLocation()
-  const previousPath = useRef(pathname)
+  const { pathname, hash } = useLocation()
+  const previousLocation = useRef(pathname + hash)
 
   useEffect(() => {
-    if (previousPath.current === pathname) return
-    previousPath.current = pathname
-    document.getElementById('page-title')?.focus()
-  }, [pathname])
+    if (previousLocation.current === pathname + hash) return
+    previousLocation.current = pathname + hash
+    const section = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    const target = section || document.getElementById('page-title')
+    target?.focus()
+  }, [pathname, hash])
 }
 
 const Layout = () => {

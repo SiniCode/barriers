@@ -74,6 +74,18 @@ const theme = createTheme({
         root: { '&:hover': { color: lightPurple } },
       },
     },
+    // A checkbox, radio or switch with a label gets the focus ring around the control and
+    // its label together, instead of a ring around the control that overlaps the label text.
+    MuiFormControlLabel: {
+      styleOverrides: {
+        root: {
+          paddingRight: '8px',
+          borderRadius: '4px',
+          '&:has(.Mui-focusVisible)': focusRing,
+          '& .MuiButtonBase-root.Mui-focusVisible': { outline: 'none' },
+        },
+      },
+    },
     MuiCheckbox: noFocusRipple,
     MuiRadio: noFocusRipple,
     MuiSwitch: noFocusRipple,

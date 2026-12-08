@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link as RouterLink } from 'react-router'
 import { Box, Link, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 
 // Renders one failure definition: explanation, broken/fixed toggle and the specimen.
@@ -22,6 +23,18 @@ const FailureDemo = ({ failure }) => {
       <Typography sx={{ mb: 1 }}>{failure.description}</Typography>
       <Typography sx={{ mb: 2 }}>
         <strong>How to test:</strong> {failure.howToTest}
+        {/* For examples operated with arrow keys, where the screen reader may stay in browse mode */}
+        {failure.screenReaderModes && (
+          <>
+            {' '}
+            If the arrow keys read single letters instead of operating the control, the screen
+            reader is in browse mode. See{' '}
+            <Link component={RouterLink} to="/#screen-readers">
+              how to switch to focus mode
+            </Link>
+            .
+          </>
+        )}
       </Typography>
 
       <ToggleButtonGroup
