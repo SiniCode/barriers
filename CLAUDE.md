@@ -100,8 +100,8 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
 
 - **Primary color** is the favicon purple `#3F196B` (13.4:1 with white). Text on purple is white.
   `primary.light` `#6428A9` (8.7:1 with white) is used for hover: the text color of page links
-  (`MuiLink` in the theme), and the background of navigation buttons (white text, set in
-  `Layout.jsx`), of the selected toggle and of the pressed (filled primary) chip. An unpressed (outlined
+  (`MuiLink` in the theme), and the background of navigation buttons and the
+  site name link (white text, set in `Layout.jsx`), of the selected toggle and of the pressed (filled primary) chip. An unpressed (outlined
   primary) chip gets `lavender` `#E2D6EF` on hover (purple text 9.7:1), because MUI's 4% tint is
   barely visible. MUI 9 has no combined classes like `MuiChip-filledPrimary`: join
   `.MuiChip-filled.MuiChip-colorPrimary` instead. Never use it as text on the purple app bar (1.55:1).
