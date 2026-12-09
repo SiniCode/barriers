@@ -1,14 +1,25 @@
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router'
-import { Box, Link, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
-import { visuallyHidden } from '@mui/utils'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Link,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import ExternalLink from './ExternalLink.jsx'
+import { criterionUrl, wcag } from '../wcag.js'
 
 // Renders one failure definition: explanation, broken/fixed toggle and the specimen.
 // Only the box marked with data-failure contains an intentional WCAG failure.
 const FailureDemo = ({ failure }) => {
   const [mode, setMode] = useState('broken')
   const headingId = `${failure.id}-heading`
+  const criterionId = `${failure.id}-criterion`
   const isBroken = mode === 'broken'
   const Example = isBroken ? failure.Broken : failure.Fixed
 
@@ -53,7 +64,7 @@ const FailureDemo = ({ failure }) => {
       <Box
         data-failure={isBroken ? failure.sc : undefined}
         sx={{
-          mt: 2,
+          mt: 1,
           p: 2,
           border: 2,
           borderColor: isBroken ? 'failing.main' : 'fixed.main',
@@ -72,22 +83,71 @@ const FailureDemo = ({ failure }) => {
         </Typography>
       )}
 
-      <Typography sx={{ mt: 2 }}>
-        <Link href={failure.understandingUrl} target="_blank" rel="noopener noreferrer">
-          Understanding {failure.sc} {failure.title}{' '}
-          {/* nowrap keeps the icon from wrapping onto a line of its own */}
-          <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
-            (W3C)
-            <OpenInNewIcon
-              aria-hidden="true"
-              sx={{ fontSize: '1.2em', ml: 0.5, verticalAlign: 'text-bottom' }}
-            />
+      {/* The success criterion quoted from WCAG 2.2 and the link to its Understanding page,
+          collapsed by default. The summary is a button inside an h3 (MUI default). In forced
+          colors mode the background is dropped and the border keeps the box visible. */}
+      <Accordion
+        disableGutters
+        elevation={0}
+        sx={{
+          mt: 2,
+          bgcolor: 'primary.lavender',
+          border: 1,
+          borderColor: 'primary.main',
+          borderRadius: 1,
+          // Keeps the summary's hover background inside the rounded corners
+          overflow: 'hidden',
+          '&::before': { display: 'none' },
+        }}
+      >
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon sx={{ color: 'primary.main' }} />}
+          aria-controls={criterionId}
+          id={`${criterionId}-summary`}
+          sx={{
+            fontWeight: 700,
+            '&.Mui-focusVisible': { bgcolor: 'transparent', outlineOffset: '-5px' },
+            // After focusVisible, so hover shows on a focused button too. Only for devices
+            // that can hover, so the color does not stick after a tap.
+            '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.lavenderHover' } },
+          }}
+        >
+          Success criterion {failure.sc} in WCAG 2.2
+        </AccordionSummary>
+        <AccordionDetails id={criterionId} sx={{ pt: 0 }}>
+          <Box component="blockquote" sx={{ m: 0 }}>
+            <Typography>{failure.criterion}</Typography>
+            {failure.criterionList && (
+              <Box component="ul" sx={{ mt: 1, mb: 0, pl: 3 }}>
+                {failure.criterionList.map((item) => (
+                  <Typography component="li" key={item.term} sx={{ mb: 0.5 }}>
+                    <strong>{item.term}:</strong> {item.text}
+                  </Typography>
+                ))}
+              </Box>
+            )}
           </Box>
-          <Box component="span" sx={visuallyHidden}>
-            , opens in a new tab
+          <Box sx={{ mt: 2 }}>
+            <Typography variant="body2">
+              Source:{' '}
+              <ExternalLink href={criterionUrl(failure.understandingUrl)}>
+                {wcag.title}, Success Criterion {failure.sc}
+              </ExternalLink>
+              , {wcag.status}.
+            </Typography>
+            <Typography variant="body2">{wcag.copyright}</Typography>
+            <Typography variant="body2">
+              <ExternalLink href={wcag.licenseUrl}>W3C document license</ExternalLink>
+            </Typography>
           </Box>
-        </Link>
-      </Typography>
+          <Typography variant="body2" sx={{ mt: 1.5 }}>
+            More information:{' '}
+            <ExternalLink href={failure.understandingUrl}>
+              Understanding {failure.sc} {failure.title} (W3C)
+            </ExternalLink>
+          </Typography>
+        </AccordionDetails>
+      </Accordion>
     </Box>
   )
 }

@@ -15,6 +15,34 @@ const perceivable = {
       sc: '1.1.1',
       title: 'Non-text Content',
       level: 'A',
+      criterion:
+        'All non-text content that is presented to the user has a text alternative that serves the equivalent purpose, except for the situations listed below.',
+      criterionList: [
+        {
+          term: 'Controls, Input',
+          text: 'If non-text content is a control or accepts user input, then it has a name that describes its purpose. (Refer to Success Criterion 4.1.2 for additional requirements for controls and content that accepts user input.)',
+        },
+        {
+          term: 'Time-Based Media',
+          text: 'If non-text content is time-based media, then text alternatives at least provide descriptive identification of the non-text content. (Refer to Guideline 1.2 for additional requirements for media.)',
+        },
+        {
+          term: 'Test',
+          text: 'If non-text content is a test or exercise that would be invalid if presented in text, then text alternatives at least provide descriptive identification of the non-text content.',
+        },
+        {
+          term: 'Sensory',
+          text: 'If non-text content is primarily intended to create a specific sensory experience, then text alternatives at least provide descriptive identification of the non-text content.',
+        },
+        {
+          term: 'CAPTCHA',
+          text: 'If the purpose of non-text content is to confirm that content is being accessed by a person rather than a computer, then text alternatives that identify and describe the purpose of the non-text content are provided, and alternative forms of CAPTCHA using output modes for different types of sensory perception are provided to accommodate different disabilities.',
+        },
+        {
+          term: 'Decoration, Formatting, Invisible',
+          text: 'If non-text content is pure decoration, is used only for visual formatting, or is not presented to users, then it is implemented in a way that it can be ignored by assistive technology.',
+        },
+      ],
       description:
         'The button that shows or hides the password has only an eye icon. MUI IconButton does not add a text alternative by itself, so without aria-label the button has no accessible name and a screen reader announces it only as "button". A screen reader user cannot tell what it does, or whether the password is currently visible.',
       howToTest:
@@ -30,6 +58,8 @@ const perceivable = {
       sc: '1.3.1',
       title: 'Info and Relationships',
       level: 'A',
+      criterion:
+        'Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text.',
       description:
         'Each question is shown as text above its Yes and No radio buttons and its Clear answer button, but it is not linked to them in the code. Sighted users see which question the buttons belong to. A screen reader announces only "Yes, radio button", "No, radio button" and "Clear answer, button", twice, without the question, so a screen reader user cannot tell which hot take they are answering or clearing.',
       howToTest:
@@ -46,6 +76,8 @@ const perceivable = {
       sc: '1.3.2',
       title: 'Meaningful Sequence',
       level: 'A',
+      criterion:
+        'When the sequence in which content is presented affects its meaning, a correct reading sequence can be programmatically determined.',
       description:
         'On screen the chat reads from top to bottom, oldest message first. In the code the messages are stored newest first, and CSS flex-direction: column-reverse flips them on screen. Developers use this trick to keep a chat scrolled to the newest message. Screen readers, text-to-speech tools and copy and paste follow the code order, so they get the conversation backwards.',
       howToTest:
@@ -61,6 +93,8 @@ const perceivable = {
       sc: '1.3.3',
       title: 'Sensory Characteristics',
       level: 'A',
+      criterion:
+        'Instructions provided for understanding and operating content do not rely solely on sensory characteristics of components such as shape, color, size, visual location, orientation, or sound.',
       description:
         'The instruction tells users to use "the buttons on the right", "the round one" and "the square one". Screen readers and speech input give no location or shape, so their users cannot match the instruction to the buttons named New cookie and Sprinkles. The location is not reliable for sighted users either: in a narrow window or when zoomed in, the layout wraps and the buttons move below the cookie.',
       howToTest:

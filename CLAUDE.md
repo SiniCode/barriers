@@ -40,8 +40,9 @@ frontend/src/
     Layout.jsx       Skip link, app bar with main navigation, <main>, focus on route change
                      (the <h1>, or the element named by the #hash, which needs tabIndex -1)
     Page.jsx         Sets document.title and renders the page's <h1> (id="page-title")
-    FailureDemo.jsx  Renders one failure: heading, description, how to test, note,
-                     failing/fixed toggle, example box, link to W3C Understanding page
+    FailureDemo.jsx  Renders one failure: heading, description, how to test, failing/fixed
+                     toggle, example box, note, and an accordion with the criterion text and
+                     the link to the W3C Understanding page
     ExampleFrame.jsx iframe for examples that need a document of their own
   pages/         Home, PrinciplePage (generic), NotFound
   theme.js       MUI theme: colors, focus ring, forced colors, reduced motion
@@ -59,6 +60,8 @@ frontend/src/
   sc: '2.1.1',
   title: 'Keyboard',
   level: 'A',
+  criterion: '...',               // the success criterion text, quoted exactly from WCAG 2.2
+  criterionList: [{ term, text }],// optional: the criterion's bulleted list (e.g. 1.1.1 exceptions)
   description: '...',             // what is broken and why it is a barrier
   howToTest: '...',               // how the user can experience the failure
   understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html',
@@ -105,9 +108,19 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   `primary.light` `#6428A9` (8.7:1 with white) is used for hover: the text color of page links
   (`MuiLink` in the theme), and the background of navigation buttons and the
   site name link (white text, set in `Layout.jsx`), of the selected toggle and of the pressed (filled primary) chip. An unpressed (outlined
-  primary) chip gets `lavender` `#E2D6EF` on hover (purple text 9.7:1), because MUI's 4% tint is
+  primary) chip gets `lavenderHover` `#E2D6EF` on hover (purple text 9.7:1), because MUI's 4% tint is
   barely visible. MUI 9 has no combined classes like `MuiChip-filledPrimary`: join
   `.MuiChip-filled.MuiChip-colorPrimary` instead. Never use it as text on the purple app bar (1.55:1).
+- **Criterion text:** an MUI `Accordion` after the example and note, collapsed by default, with
+  the text in a `blockquote` and the Understanding link at the bottom. W3C notes are left out.
+  The W3C document license requires a link to the original, the copyright notice and the status
+  on every copy: they are in plain paragraphs after the quote, from `src/wcag.js`. Not in a
+  `figure` + `figcaption`: screen readers would read the whole attribution as the figure's name
+  before the quote and again after it. The full license is in THIRD_PARTY_LICENSES.md. External links use `components/ExternalLink.jsx`.
+  `primary.lavender` `#F2EDF8` background (`primary.lavenderHover` on the summary on hover)
+  and a 1px purple border; in forced colors the background is
+  dropped and the border keeps the box visible. The summary's focus ring has a negative offset,
+  because a 2px offset would land on the purple border.
 - **Example box borders:** `failing.main` vermilion `#CB4B0B` (4.6:1 with white) and `fixed.main`
   teal `#0F8085` (4.7:1). Both pass 1.4.11 as borders and 1.4.3 as normal-size text. Warm
   orange-red against cool blue-green keeps the red/green meaning for people who see color and
@@ -129,7 +142,10 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   1.4.11 Non-text Contrast.
 - **Forced colors:** the selected toggle uses `Highlight`/`HighlightText`, contained buttons get a
   `ButtonText` border, and the app bar has a transparent bottom border.
-- **Reduced motion:** ripples hidden, transitions and animations made instant.
+- **Reduced motion:** ripples hidden, transitions and animations made instant. Both parts are
+  needed: `motion: { reducedMotion: 'system' }` makes MUI's own transitions skip their
+  JavaScript timers (otherwise an opening Accordion stays clipped for 300ms), and the CSS rule
+  in `MuiCssBaseline` covers ripples and everything that is not an MUI transition.
 - **Long words wrap** (`overflow-wrap: break-word` on body) for 1.4.10 Reflow.
 - **Plain objects in theme style overrides** where possible. Use constants (e.g. `purple`) instead
   of theme functions in `MuiCssBaseline`.

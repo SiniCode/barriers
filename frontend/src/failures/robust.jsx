@@ -12,6 +12,8 @@ const robust = {
       sc: '4.1.2',
       title: 'Name, Role, Value',
       level: 'A',
+      criterion:
+        'For all user interface components (including but not limited to: form elements, links and components created by scripts), the name and role can be programmatically determined; states, properties, and values that can be set by the user can be programmatically set; and notification of changes to these items is available to user agents, including assistive technologies.',
       description:
         'The "Answer" button shows and hides the answer to a riddle. Its name and role are available, because it is an MUI Button, but whether the answer is shown is conveyed only visually, with the rotating arrow and the revealed text. The button has no aria-expanded attribute, so a screen reader announces "Answer, button" whether the answer is open or closed.',
       howToTest:

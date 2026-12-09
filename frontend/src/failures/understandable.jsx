@@ -12,6 +12,7 @@ const understandable = {
       sc: '3.1.1',
       title: 'Language of Page',
       level: 'A',
+      criterion: 'The default human language of each web page can be programmatically determined.',
       description:
         'The framed page is written in Finnish, but its html element has no lang attribute. Assistive technologies then guess the language, usually using the user\'s default language, so a screen reader set to English reads the Finnish text with English pronunciation. The text retells a Finnish folk tale. In English it says: "Northern lights. According to an old tale, the northern lights are born when a fire fox runs across the fells and its tail sends sparks flying into the sky." The Finnish word for northern lights, revontulet, literally means "fox fires".',
       howToTest:

@@ -12,6 +12,8 @@ const operable = {
       sc: '2.1.1',
       title: 'Keyboard',
       level: 'A',
+      criterion:
+        "All functionality of the content is operable through a keyboard interface without requiring specific timings for individual keystrokes, except where the underlying function requires input that depends on the path of the user's movement and not just the endpoints.",
       description:
         'The "Roll a die" button looks like an MUI Button, but it is a Box (a div) with an onClick handler. It cannot receive keyboard focus and does not react to the Enter or Space keys, so it only works with a mouse or touch.',
       howToTest:

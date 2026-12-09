@@ -4,7 +4,8 @@ const noFocusRipple = { defaultProps: { disableFocusRipple: true } }
 
 const purple = '#3F196B'
 const lightPurple = '#6428A9'
-const lavender = '#E2D6EF'
+const lavender = '#F2EDF8'
+const lavenderHover = '#E2D6EF'
 
 // Windows High Contrast and similar modes replace colors with system colors and drop
 // background colors. Styles inside this media query keep states and boundaries visible.
@@ -20,8 +21,15 @@ const focusRing = {
 // Shared theme for the accessible shell.
 // Intentional failures override these styles locally inside their own specimens.
 const theme = createTheme({
+  // MUI transitions (Collapse, Fade, Grow...) get zero duration and skip their JavaScript
+  // timers when the user prefers reduced motion. The CSS rule in MuiCssBaseline only shortens
+  // the CSS transition: without this, an opening Accordion keeps a fixed, clipped height for
+  // 300ms before it changes to auto.
+  motion: { reducedMotion: 'system' },
   palette: {
-    primary: { main: purple, light: lightPurple },
+    // lavender is the background of the criterion text box in FailureDemo, lavenderHover
+    // the background of its button on hover
+    primary: { main: purple, light: lightPurple, lavender, lavenderHover },
     // Border colors of the example boxes in FailureDemo. Warm vermilion against cool teal,
     // so they stay distinct with protanopia, deuteranopia and tritanopia.
     failing: { main: '#CB4B0B' },
@@ -64,7 +72,7 @@ const theme = createTheme({
             backgroundColor: lightPurple,
           },
           '&.MuiChip-outlined.MuiChip-colorPrimary.MuiChip-clickable:hover': {
-            backgroundColor: lavender,
+            backgroundColor: lavenderHover,
           },
         },
       },
