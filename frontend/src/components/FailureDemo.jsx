@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router'
 import { Box, Link, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { visuallyHidden } from '@mui/utils'
+import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 
 // Renders one failure definition: explanation, broken/fixed toggle and the specimen.
 // Only the box marked with data-failure contains an intentional WCAG failure.
@@ -71,8 +73,19 @@ const FailureDemo = ({ failure }) => {
       )}
 
       <Typography sx={{ mt: 2 }}>
-        <Link href={failure.understandingUrl}>
-          Understanding {failure.sc} {failure.title} (W3C)
+        <Link href={failure.understandingUrl} target="_blank" rel="noopener noreferrer">
+          Understanding {failure.sc} {failure.title}{' '}
+          {/* nowrap keeps the icon from wrapping onto a line of its own */}
+          <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
+            (W3C)
+            <OpenInNewIcon
+              aria-hidden="true"
+              sx={{ fontSize: '1.2em', ml: 0.5, verticalAlign: 'text-bottom' }}
+            />
+          </Box>
+          <Box component="span" sx={visuallyHidden}>
+            , opens in a new tab
+          </Box>
         </Link>
       </Typography>
     </Box>
