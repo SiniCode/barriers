@@ -58,7 +58,7 @@ const FailureDemo = ({ failure }) => {
           borderRadius: 1,
         }}
       >
-        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700, mb: 1 }}>
+        <Typography variant="h6" component="h3" sx={{ fontWeight: 700, mb: 1 }}>
           {isBroken ? 'Failing example' : 'Fixed example'}
         </Typography>
         <Example />

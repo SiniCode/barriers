@@ -1,6 +1,7 @@
 import PasswordField from '../examples/PasswordField.jsx'
 import HotTakesPoll from '../examples/HotTakesPoll.jsx'
 import ChatExample from '../examples/ChatExample.jsx'
+import CookieDecorator from '../examples/CookieDecorator.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -54,6 +55,21 @@ const perceivable = {
         'Automated checkers such as axe do not find this failure, because they cannot tell whether the order makes sense. The fixed version keeps the messages oldest first in the code and in a normal column. If a chat needs to stay scrolled to the newest message, scroll it with JavaScript instead of reversing the order. If the messages contained links or buttons, the reversed order would also fail 2.4.3 Focus Order.',
       Broken: () => <ChatExample reversed />,
       Fixed: () => <ChatExample reversed={false} />,
+    },
+    {
+      id: 'sensory-characteristics',
+      sc: '1.3.3',
+      title: 'Sensory Characteristics',
+      level: 'A',
+      description:
+        'The instruction tells users to use "the buttons on the right", "the round one" and "the square one". Screen readers and speech input give no location or shape, so their users cannot match the instruction to the buttons named New cookie and Sprinkles. The location is not reliable for sighted users either: in a narrow window or when zoomed in, the layout wraps and the buttons move below the cookie.',
+      howToTest:
+        'With a screen reader running, read the instruction and then try to find "the round button" by listening alone. Then zoom the page to 400% or make the window narrow: the buttons move below the cookie, so "on the right" is wrong for everyone. In the fixed version the instruction names the Decorate heading and the visible button texts, which work in any layout and with any assistive technology.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html',
+      note:
+        'Automated checkers such as axe cannot find this failure, because they do not understand the instruction text. Location and shape words are allowed when the instruction also names something everyone can perceive, such as "the Sprinkles button on the right". Instructions that rely on color alone would also fail 1.4.1 Use of Color.',
+      Broken: () => <CookieDecorator sensory />,
+      Fixed: () => <CookieDecorator sensory={false} />,
     },
   ],
 }
