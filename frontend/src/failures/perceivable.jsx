@@ -1,5 +1,6 @@
 import PasswordField from '../examples/PasswordField.jsx'
 import HotTakesPoll from '../examples/HotTakesPoll.jsx'
+import ChatExample from '../examples/ChatExample.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -38,6 +39,21 @@ const perceivable = {
         'Automated checkers such as axe usually miss this failure, because every radio button and button has a name of its own. They cannot tell that the name makes no sense without the question. The fixed version uses the MUI FormLabel with an id, aria-labelledby on the RadioGroup, and the question as visually hidden text inside the button. Many auditors would also report the identical button names under 2.4.6 Headings and Labels.',
       Broken: () => <HotTakesPoll linked={false} />,
       Fixed: () => <HotTakesPoll linked />,
+    },
+    {
+      id: 'meaningful-sequence',
+      sc: '1.3.2',
+      title: 'Meaningful Sequence',
+      level: 'A',
+      description:
+        'On screen the chat reads from top to bottom, oldest message first. In the code the messages are stored newest first, and CSS flex-direction: column-reverse flips them on screen. Developers use this trick to keep a chat scrolled to the newest message. Screen readers, text-to-speech tools and copy and paste follow the code order, so they get the conversation backwards.',
+      howToTest:
+        'With a screen reader in browse mode, read the example from the "Failing example" heading downwards, for example with the down arrow key. Or select the messages, copy them and paste them into a text editor. In the fixed version the messages come in the same order as on screen.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html',
+      note:
+        'Automated checkers such as axe do not find this failure, because they cannot tell whether the order makes sense. The fixed version keeps the messages oldest first in the code and in a normal column. If a chat needs to stay scrolled to the newest message, scroll it with JavaScript instead of reversing the order. If the messages contained links or buttons, the reversed order would also fail 2.4.3 Focus Order.',
+      Broken: () => <ChatExample reversed />,
+      Fixed: () => <ChatExample reversed={false} />,
     },
   ],
 }
