@@ -2,6 +2,7 @@ import PasswordField from '../examples/PasswordField.jsx'
 import HotTakesPoll from '../examples/HotTakesPoll.jsx'
 import ChatExample from '../examples/ChatExample.jsx'
 import CookieDecorator from '../examples/CookieDecorator.jsx'
+import OctopusBook from '../examples/OctopusBook.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -104,6 +105,23 @@ const perceivable = {
         'Automated checkers such as axe cannot find this failure, because they do not understand the instruction text. Location and shape words are allowed when the instruction also names something everyone can perceive, such as "the Sprinkles button on the right". Instructions that rely on color alone would also fail 1.4.1 Use of Color.',
       Broken: () => <CookieDecorator sensory />,
       Fixed: () => <CookieDecorator sensory={false} />,
+    },
+    {
+      id: 'orientation',
+      sc: '1.3.4',
+      title: 'Orientation',
+      level: 'AA',
+      criterion:
+        'Content does not restrict its view and operation to a single display orientation, such as portrait or landscape, unless a specific display orientation is essential.',
+      description:
+        'The book shows two pages side by side, like an open book, so the developer decided that it needs a screen held sideways. In portrait the book content is not shown, and the user sees a message that asks them to rotate the device. Nothing in the book needs landscape: the pages could just as well be shown one at a time. Some people cannot rotate their device. For example, a tablet may be mounted on a wheelchair or a bed in portrait, or holding a phone sideways may be hard. They cannot read the book at all.',
+      howToTest:
+        'On a phone or tablet, hold it upright and then turn it sideways. On a desktop, make the browser window narrower than it is tall, or use the device toolbar in your browser\'s developer tools and its rotate button. The example shows which orientation your screen is in. In the fixed version the book works in both orientations: in portrait it shows one page at a time. With a screen reader, the new pages are read when you turn a page.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/orientation.html',
+      note:
+        'axe has a rule (css-orientation-lock) for orientation locks done with a CSS transform, but automated checkers do not find a "rotate your device" message that hides the content. The failure is the same if the content is rotated with a CSS transform so that it always appears in one orientation, or if a web app manifest or JavaScript (screen.orientation.lock) locks the orientation. The fixed version uses the orientation the right way: to choose between two pages and one page, not to hide the book. A different layout for each orientation is fine, as long as the content and functions are available in both. Both versions also show one page at a time in a narrow window, for 1.4.10 Reflow.',
+      Broken: () => <OctopusBook lockedToLandscape />,
+      Fixed: () => <OctopusBook lockedToLandscape={false} />,
     },
   ],
 }

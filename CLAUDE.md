@@ -88,8 +88,10 @@ the point.
 ### Whole-page criteria
 
 Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled, 2.4.1
-Bypass Blocks, 1.3.4 Orientation, 1.4.10 Reflow, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
+Bypass Blocks, 1.4.10 Reflow, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
 a box. Use `ExampleFrame` with a `srcDoc` document, which has its own `<html lang>` and `<title>`.
+(1.3.4 Orientation is not one of them: it applies to any content, so a component can fail it
+with an orientation media query that responds to the real viewport.)
 `ExampleFrame`:
 
 - has a required `title`, announced by screen readers
@@ -171,7 +173,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.
