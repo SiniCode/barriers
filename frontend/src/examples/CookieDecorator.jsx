@@ -97,7 +97,9 @@ const CookieDecorator = ({ sensory }) => {
               />
             ))}
           </Box>
-          <Typography role="status" sx={{ mt: 1 }}>
+          {/* aria-live instead of role="status": Orca reads a status role as "status bar"
+              without its text in browse mode. This is an ordinary paragraph that is also announced. */}
+          <Typography aria-live="polite" aria-atomic="true" sx={{ mt: 1 }}>
             {statusText(sprinkles.length, full)}
           </Typography>
         </Box>

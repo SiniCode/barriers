@@ -4,6 +4,7 @@ import ChatExample from '../examples/ChatExample.jsx'
 import CookieDecorator from '../examples/CookieDecorator.jsx'
 import OctopusBook from '../examples/OctopusBook.jsx'
 import PetTag from '../examples/PetTag.jsx'
+import RobotNamer from '../examples/RobotNamer.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -154,6 +155,23 @@ const perceivable = {
         'The failing version also makes the opposite mistake: the pet\'s name field has autocomplete="given-name", which means the user\'s first name. 1.3.5 applies only to information about the user, so this does not fail it, but it is a bug, because tools that use the value treat the pet\'s name as the user\'s name. The name attribute and the input type do not identify the purpose: type="tel" asks for a phone keypad, but does not say whose number it is. Axe reports the phone field, because "email" does not fit type="tel", but it does not find the missing value on the name field.',
       Broken: () => <PetTag broken />,
       Fixed: () => <PetTag broken={false} />,
+    },
+    {
+      id: 'use-of-color',
+      sc: '1.4.1',
+      title: 'Use of Color',
+      level: 'A',
+      criterion:
+        'Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.',
+      description:
+        'Two things in the form are shown only by color. The link to the naming rules has no underline, and its purple is hard to tell apart from the near-black text around it. When a name breaks a rule, the field only turns red, with no message. People who see colors differently or not at all, people with low vision and people using forced colors mode may not notice the link or the error. A robot name like "Robo2" seems to do nothing, and the user cannot easily find the rules that would explain why.',
+      howToTest:
+        'Type a name with a number, such as Robo2, and press Name it. Then look at the example in grayscale, for example with the color vision deficiency emulation in the Rendering panel of Chrome\'s developer tools, or with your operating system\'s grayscale color filter. The red field and the purple link are hard to tell apart from the rest. In forced colors mode, such as Windows contrast themes, the red goes away completely. In the fixed version the link is underlined and the error is a message with an icon under the field, which screen readers also read when focus returns to the field.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+      note:
+        'Color alone is allowed for links if the link color has a contrast ratio of at least 3:1 with the text around it and the link gets another cue, such as an underline, on hover and focus. Here the contrast is about 1.2:1. Axe reports the link (link-in-text-block) but not the red-only error. The error also fails 3.3.1 Error Identification, because it is not described in text. Screen readers might say "invalid", because MUI sets aria-invalid on a field with the error prop, but they do not say what is wrong.',
+      Broken: () => <RobotNamer colorOnly />,
+      Fixed: () => <RobotNamer colorOnly={false} />,
     },
   ],
 }

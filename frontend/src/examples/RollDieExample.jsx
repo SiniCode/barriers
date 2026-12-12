@@ -47,7 +47,9 @@ const RollDieExample = ({ broken }) => {
           Roll a die
         </Button>
       )}
-      <Typography role="status" sx={{ mt: 1, minHeight: '1.5em' }}>
+      {/* aria-live instead of role="status": Orca reads a status role as "status bar"
+          without its text in browse mode. This is an ordinary paragraph that is also announced. */}
+      <Typography aria-live="polite" aria-atomic="true" sx={{ mt: 1, minHeight: '1.5em' }}>
         {result ? `Roll ${rolls}: you rolled a ${result}.` : ''}
       </Typography>
     </>
