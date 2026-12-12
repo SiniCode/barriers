@@ -3,6 +3,7 @@ import HotTakesPoll from '../examples/HotTakesPoll.jsx'
 import ChatExample from '../examples/ChatExample.jsx'
 import CookieDecorator from '../examples/CookieDecorator.jsx'
 import OctopusBook from '../examples/OctopusBook.jsx'
+import PetTag from '../examples/PetTag.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -119,9 +120,40 @@ const perceivable = {
         'On a phone or tablet, hold it upright and then turn it sideways. On a desktop, make the browser window narrower than it is tall, or use the device toolbar in your browser\'s developer tools and its rotate button. The example shows which orientation your screen is in. In the fixed version the book works in both orientations: in portrait it shows one page at a time. With a screen reader, the new pages are read when you turn a page.',
       understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/orientation.html',
       note:
-        'axe has a rule (css-orientation-lock) for orientation locks done with a CSS transform, but automated checkers do not find a "rotate your device" message that hides the content. The failure is the same if the content is rotated with a CSS transform so that it always appears in one orientation, or if a web app manifest or JavaScript (screen.orientation.lock) locks the orientation. The fixed version uses the orientation the right way: to choose between two pages and one page, not to hide the book. A different layout for each orientation is fine, as long as the content and functions are available in both. Both versions also show one page at a time in a narrow window, for 1.4.10 Reflow.',
+        'Axe has a rule (css-orientation-lock) for orientation locks done with a CSS transform, but automated checkers do not find a "rotate your device" message that hides the content. The failure is the same if the content is rotated with a CSS transform so that it always appears in one orientation, or if a web app manifest or JavaScript (screen.orientation.lock) locks the orientation. The fixed version uses the orientation the right way: to choose between two pages and one page, not to hide the book. A different layout for each orientation is fine, as long as the content and functions are available in both. Both versions also show one page at a time in a narrow window, for 1.4.10 Reflow.',
       Broken: () => <OctopusBook lockedToLandscape />,
       Fixed: () => <OctopusBook lockedToLandscape={false} />,
+    },
+    {
+      id: 'identify-input-purpose',
+      sc: '1.3.5',
+      title: 'Identify Input Purpose',
+      level: 'AA',
+      criterion:
+        'The purpose of each input field collecting information about the user can be programmatically determined when:',
+      criterionList: [
+        {
+          text: 'The input field serves a purpose identified in the Input Purposes for User Interface Components section; and',
+        },
+        {
+          text: 'The content is implemented using technologies with support for identifying the expected meaning for form input data.',
+        },
+      ],
+      criterionLinks: [
+        {
+          text: 'Input Purposes for User Interface Components (WCAG 2.2)',
+          href: 'https://www.w3.org/TR/WCAG22/#input-purposes',
+        },
+      ],
+      description:
+        'The form asks for the user\'s first name and phone number, but the first name field has no autocomplete attribute, and the phone field has the wrong autocomplete value, copied by mistake from another form. Browsers, password managers and tools that make forms easier to use cannot tell what the fields are for, or they get it wrong. Filling in personal details again and again is hard for many people, for example people with motor, memory or cognitive disabilities.',
+      howToTest:
+        'If your browser has saved contact details, click or Tab into the phone field. In the failing version the browser offers your email addresses, and in the fixed version your phone numbers. Autofill alone is not a reliable test, because browsers also guess from the labels. To check properly, inspect each field in your browser\'s developer tools and look at its autocomplete attribute. In the fixed version your name has "given-name" and your phone number has "tel", and the pet\'s fields have none. Nothing you type is saved or sent anywhere.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html',
+      note:
+        'The failing version also makes the opposite mistake: the pet\'s name field has autocomplete="given-name", which means the user\'s first name. 1.3.5 applies only to information about the user, so this does not fail it, but it is a bug, because tools that use the value treat the pet\'s name as the user\'s name. The name attribute and the input type do not identify the purpose: type="tel" asks for a phone keypad, but does not say whose number it is. Axe reports the phone field, because "email" does not fit type="tel", but it does not find the missing value on the name field.',
+      Broken: () => <PetTag broken />,
+      Fixed: () => <PetTag broken={false} />,
     },
   ],
 }

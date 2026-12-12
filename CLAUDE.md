@@ -61,7 +61,10 @@ frontend/src/
   title: 'Keyboard',
   level: 'A',
   criterion: '...',               // the success criterion text, quoted exactly from WCAG 2.2
-  criterionList: [{ term, text }],// optional: the criterion's bulleted list (e.g. 1.1.1 exceptions)
+  criterionList: [{ term, text }],// optional: the criterion's bulleted list (e.g. 1.1.1 exceptions);
+                                  // term is optional (1.3.5's list items have none)
+  criterionLinks: [{ text, href }],// optional: links for sections the criterion refers to, shown
+                                  // after the Understanding link (the quote stays plain text)
   description: '...',             // what is broken and why it is a barrier
   howToTest: '...',               // how the user can experience the failure
   understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html',
@@ -173,7 +176,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

@@ -120,16 +120,21 @@ const FailureDemo = ({ failure }) => {
             {failure.criterionList && (
               <Box component="ul" sx={{ mt: 1, mb: 0, pl: 3 }}>
                 {failure.criterionList.map((item) => (
-                  <Typography component="li" key={item.term} sx={{ mb: 0.5 }}>
-                    <strong>{item.term}:</strong> {item.text}
+                  <Typography component="li" key={item.term ?? item.text} sx={{ mb: 0.5 }}>
+                    {item.term && (
+                      <>
+                        <strong>{item.term}:</strong>{' '}
+                      </>
+                    )}
+                    {item.text}
                   </Typography>
                 ))}
               </Box>
             )}
           </Box>
           <Box sx={{ mt: 2 }}>
+            <Typography variant="body2">Source:</Typography>
             <Typography variant="body2">
-              Source:{' '}
               <ExternalLink href={criterionUrl(failure.understandingUrl)}>
                 {wcag.title}, Success Criterion {failure.sc}
               </ExternalLink>
@@ -141,11 +146,18 @@ const FailureDemo = ({ failure }) => {
             </Typography>
           </Box>
           <Typography variant="body2" sx={{ mt: 1.5 }}>
-            More information:{' '}
+            More information:
+          </Typography>
+          <Typography variant="body2">
             <ExternalLink href={failure.understandingUrl}>
               Understanding {failure.sc} {failure.title} (W3C)
             </ExternalLink>
           </Typography>
+          {failure.criterionLinks?.map((link) => (
+            <Typography variant="body2" key={link.href}>
+              <ExternalLink href={link.href}>{link.text}</ExternalLink>
+            </Typography>
+          ))}
         </AccordionDetails>
       </Accordion>
     </Box>
