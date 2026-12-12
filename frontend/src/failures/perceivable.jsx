@@ -5,6 +5,7 @@ import CookieDecorator from '../examples/CookieDecorator.jsx'
 import OctopusBook from '../examples/OctopusBook.jsx'
 import PetTag from '../examples/PetTag.jsx'
 import RobotNamer from '../examples/RobotNamer.jsx'
+import RainRetreat from '../examples/RainRetreat.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -172,6 +173,23 @@ const perceivable = {
         'Color alone is allowed for links if the link color has a contrast ratio of at least 3:1 with the text around it and the link gets another cue, such as an underline, on hover and focus. Here the contrast is about 1.2:1. Axe reports the link (link-in-text-block) but not the red-only error. The error also fails 3.3.1 Error Identification, because it is not described in text. Screen readers might say "invalid", because MUI sets aria-invalid on a field with the error prop, but they do not say what is wrong.',
       Broken: () => <RobotNamer colorOnly />,
       Fixed: () => <RobotNamer colorOnly={false} />,
+    },
+    {
+      id: 'audio-control',
+      sc: '1.4.2',
+      title: 'Audio Control',
+      level: 'A',
+      criterion:
+        'If any audio on a Web page plays automatically for more than 3 seconds, either a mechanism is available to pause or stop the audio, or a mechanism is available to control audio volume independently from the overall system volume level.',
+      description:
+        'The relaxation page opens in a dialog, as if the user had just arrived on a new site. It starts playing rain sounds at once, and it has no button to pause, stop or turn down the sound. Screen reader users hear the page through speech, and the rain plays over it, so they have trouble hearing the page and finding their way around it. Turning down the system volume does not help, because it turns down the screen reader too. The sound also distracts people who have trouble concentrating, and people who use hearing aids. Here, closing the page stands in for leaving the site: on a real site, leaving is the only way to stop the sound.',
+      howToTest:
+        'Turn on your speakers or headphones and press Open the page. With a screen reader running, listen as it reads the dialog, and try to read the page text while the rain plays. In the failing version the rain starts at once, grows louder over 4 seconds, and the page has nothing to stop it. In the fixed version nothing plays until you press Play rain sounds, which is the first control on the page, and the same button pauses the rain. In both versions the rain stops after 60 seconds, and when you close the dialog with the Close the page button or the Escape key.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html',
+      note:
+        'The sound is made in the browser with the Web Audio API, so the page has no audio element. Axe has a rule (no-autoplay-audio) for audio and video elements with the autoplay attribute, but it cannot find sound made with the Web Audio API. A separate accessible version of the page does not fix this: 1.4.2 must be met on every page, because the sound can keep screen reader users from finding the link to the other version. The fixed version waits for the user to start the sound. If sound must start by itself, put a pause or mute button at the very beginning of the page, or keep the sound to 3 seconds or less.',
+      Broken: () => <RainRetreat autoplay />,
+      Fixed: () => <RainRetreat autoplay={false} />,
     },
   ],
 }

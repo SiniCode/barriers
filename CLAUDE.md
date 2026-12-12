@@ -88,6 +88,10 @@ accessibility tree to confirm the failure is exactly what the description says. 
 must look the same as the fixed one in normal and forced-colors mode, unless looking different is
 the point.
 
+MUI `Dialog`, `Popover` and `Menu` render at the end of `<body>`, outside the example box. In the
+failing version, give the portaled element its own `data-failure` attribute with the criterion
+number (see `RainRetreat.jsx`).
+
 ### Whole-page criteria
 
 Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled, 2.4.1
@@ -179,7 +183,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.
