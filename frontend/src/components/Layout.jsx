@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { AppBar, Box, Button, Container, SvgIcon, Toolbar, Typography } from '@mui/material'
 import principles from '../failures/index.js'
+import ExternalLink from './ExternalLink.jsx'
 
 // Width of <main> (Container maxWidth="md"), and the viewport width from which the site
 // name fits in the gutter to the left of it (81.25em = 1300px at the default font size)
@@ -153,6 +154,15 @@ const Layout = () => {
       >
         <Outlet />
       </Container>
+      <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider' }}>
+        <Container maxWidth="md" sx={{ py: 3 }}>
+          <Typography sx={{ textAlign: 'right' }}>
+            <ExternalLink href="https://github.com/SiniCode/barriers">
+              Source code on GitHub
+            </ExternalLink>
+          </Typography>
+        </Container>
+      </Box>
     </>
   )
 }
