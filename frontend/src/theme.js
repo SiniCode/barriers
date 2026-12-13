@@ -54,7 +54,7 @@ const theme = createTheme({
             backgroundColor: purple,
             color: '#ffffff',
           },
-          '&.Mui-selected:hover': { backgroundColor: lightPurple },
+          '@media (hover: hover)': { '&.Mui-selected:hover': { backgroundColor: lightPurple } },
           [forcedColors]: {
             '&.Mui-selected, &.Mui-selected:hover': {
               forcedColorAdjust: 'none',
@@ -67,19 +67,31 @@ const theme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
+        // MUI's own chip hover has no touch guard, so on touch screens the hover is reset
+        // to the normal background, as MUI does for buttons.
         root: {
-          '&.MuiChip-filled.MuiChip-colorPrimary.MuiChip-clickable:hover': {
-            backgroundColor: lightPurple,
+          '@media (hover: hover)': {
+            '&.MuiChip-filled.MuiChip-colorPrimary.MuiChip-clickable:hover': {
+              backgroundColor: lightPurple,
+            },
+            '&.MuiChip-outlined.MuiChip-colorPrimary.MuiChip-clickable:hover': {
+              backgroundColor: lavenderHover,
+            },
           },
-          '&.MuiChip-outlined.MuiChip-colorPrimary.MuiChip-clickable:hover': {
-            backgroundColor: lavenderHover,
+          '@media (hover: none)': {
+            '&.MuiChip-filled.MuiChip-colorPrimary.MuiChip-clickable:hover': {
+              backgroundColor: purple,
+            },
+            '&.MuiChip-outlined.MuiChip-colorPrimary.MuiChip-clickable:hover': {
+              backgroundColor: 'transparent',
+            },
           },
         },
       },
     },
     MuiLink: {
       styleOverrides: {
-        root: { '&:hover': { color: lightPurple } },
+        root: { '@media (hover: hover)': { '&:hover': { color: lightPurple } } },
       },
     },
     // A checkbox, radio or switch with a label gets the focus ring around the control and

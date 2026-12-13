@@ -145,6 +145,13 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
 - **Labelled checkboxes, radios and switches** (`FormControlLabel`) get the focus ring around the
   control and its label together (`:has(.Mui-focusVisible)`), and the control's own ring is
   removed. Otherwise the 2px offset ring overlaps the label text.
+- **Hover only on devices that hover:** wrap hover styles in `@media (hover: hover)`. On touch
+  screens `:hover` sticks to the tapped element until the next tap elsewhere. MUI's Button and
+  ToggleButton already do this, but its Chip does not, so the theme resets chip hover under
+  `@media (hover: none)`. For a contained `Button` that can be disabled, set its colors with MUI's
+  `--variant-containedBg` and `--variant-containedColor` variables instead of `bgcolor` and
+  `color`: a plain `&:hover` `bgcolor` beats the disabled background but not the disabled text
+  color, which leaves gray text on the hover color (see `ExerciseCards.jsx`).
 - **No focus ripple:** `disableFocusRipple` is a default prop for every MUI component that has it.
   The click ripple is kept.
 - **Toggle selected state** is purple with white text. MUI's default (about 1.2:1) fails
@@ -183,7 +190,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

@@ -36,14 +36,14 @@ const RollDieExample = ({ broken }) => {
             boxShadow: 2,
             cursor: 'pointer',
             userSelect: 'none',
-            '&:hover': { bgcolor: 'primary.light' },
+            '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.light' } },
             '@media (forced-colors: active)': { border: '1px solid ButtonText' },
           }}
         >
           Roll a die
         </Box>
       ) : (
-        <Button variant="contained" onClick={handleClick} sx={{ '&:hover': { bgcolor: 'primary.light' } }}>
+        <Button variant="contained" onClick={handleClick} sx={{ '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.light' } } }}>
           Roll a die
         </Button>
       )}

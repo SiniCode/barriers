@@ -114,7 +114,7 @@ const CookieDecorator = ({ sensory }) => {
             <Button
               variant="contained"
               onClick={addSprinkles}
-              sx={{ ...shapedButton, borderRadius: '50%', '&:hover': { bgcolor: 'primary.light' } }}
+              sx={{ ...shapedButton, borderRadius: '50%', '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.light' } } }}
             >
               Sprinkles
             </Button>

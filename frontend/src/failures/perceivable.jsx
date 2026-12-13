@@ -6,6 +6,7 @@ import OctopusBook from '../examples/OctopusBook.jsx'
 import PetTag from '../examples/PetTag.jsx'
 import RobotNamer from '../examples/RobotNamer.jsx'
 import RainRetreat from '../examples/RainRetreat.jsx'
+import ExerciseCards from '../examples/ExerciseCards.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -190,6 +191,37 @@ const perceivable = {
         'The sound is made in the browser with the Web Audio API, so the page has no audio element. Axe has a rule (no-autoplay-audio) for audio and video elements with the autoplay attribute, but it cannot find sound made with the Web Audio API. A separate accessible version of the page does not fix this: 1.4.2 must be met on every page, because the sound can keep screen reader users from finding the link to the other version. The fixed version waits for the user to start the sound. If sound must start by itself, put a pause or mute button at the very beginning of the page, or keep the sound to 3 seconds or less.',
       Broken: () => <RainRetreat autoplay />,
       Fixed: () => <RainRetreat autoplay={false} />,
+    },
+    {
+      id: 'contrast-minimum',
+      sc: '1.4.3',
+      title: 'Contrast (Minimum)',
+      level: 'AA',
+      criterion:
+        'The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:',
+      criterionList: [
+        {
+          term: 'Large Text',
+          text: 'Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;',
+        },
+        {
+          term: 'Incidental',
+          text: 'Text or images of text that are part of an inactive user interface component, that are pure decoration, that are not visible to anyone, or that are part of a picture that contains significant other visual content, have no contrast requirement.',
+        },
+        {
+          term: 'Logotypes',
+          text: 'Text that is part of a logo or brand name has no contrast requirement.',
+        },
+      ],
+      description:
+        'The exercise card has white text on a sunset gradient that goes from deep indigo at the top to pale gold at the bottom. The heading sits on the dark part and passes, but the instructions sit on the light part, where the contrast drops as low as 1.25:1. The buttons under the card take their orange from the sunset and have white text, at 2.17:1 (2.70:1 on hover). People with low vision, people who see contrast less well as they get older, and anyone reading a screen in bright light may not be able to read the instructions or the buttons.',
+      howToTest:
+        'Read the instructions and the button texts, and compare them with the fixed version. To measure, open your browser\'s developer tools, inspect the button text and look at the contrast ratio in the color picker. For text on a gradient, use a color picker tool, such as the Colour Contrast Analyser, to pick the lightest background color behind the text, and compare it with the text color. In the fixed version a dark layer over the lower part of the sunset gives the white text at least 5.81:1 everywhere, and the buttons are deep indigo from the top of the sunset, with white text at 16.05:1.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
+      note:
+        'Axe reports the button texts (color-contrast), but not the instructions: it cannot calculate contrast on a gradient or an image, so it lists the text as "needs review". Check text against the lightest point of the background behind it. A gradient can also move under the text when the text wraps, for example in a narrow window or with larger text spacing. The disabled button at each end has MUI\'s light gray text, which passes because text in an inactive control has no contrast requirement. The heading is large text, so 3:1 would be enough for it. The icons are decorative, so they have no contrast requirement either. If they carried information, they would need 3:1 under 1.4.11 Non-text Contrast.',
+      Broken: () => <ExerciseCards lowContrast />,
+      Fixed: () => <ExerciseCards lowContrast={false} />,
     },
   ],
 }

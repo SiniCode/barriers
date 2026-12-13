@@ -105,7 +105,7 @@ const Layout = () => {
               borderRadius: 1,
               color: 'inherit',
               textDecoration: 'none',
-              '&:hover': { bgcolor: 'primary.light' },
+              '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.light' } },
               // Doubled class beats the theme's global purple link ring, invisible on the app bar
               '&&:focus-visible': { outlineColor: 'currentColor' },
             }}
@@ -133,7 +133,7 @@ const Layout = () => {
                       textTransform: 'none',
                       fontSize: '1rem',
                       '&.active': { textDecoration: 'underline', textUnderlineOffset: '0.3em' },
-                      '&:hover': { bgcolor: 'primary.light' },
+                      '@media (hover: hover)': { '&:hover': { bgcolor: 'primary.light' } },
                       '&.Mui-focusVisible': { outlineColor: 'currentColor' },
                     }}
                   >
