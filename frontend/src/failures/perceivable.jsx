@@ -7,6 +7,7 @@ import PetTag from '../examples/PetTag.jsx'
 import RobotNamer from '../examples/RobotNamer.jsx'
 import RainRetreat from '../examples/RainRetreat.jsx'
 import ExerciseCards from '../examples/ExerciseCards.jsx'
+import HedgehogCafe from '../examples/HedgehogCafe.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -222,6 +223,23 @@ const perceivable = {
         'Axe reports the button texts (color-contrast), but not the instructions: it cannot calculate contrast on a gradient or an image, so it lists the text as "needs review". Check text against the lightest point of the background behind it. A gradient can also move under the text when the text wraps, for example in a narrow window or with larger text spacing. The disabled button at each end has MUI\'s light gray text, which passes because text in an inactive control has no contrast requirement. The heading is large text, so 3:1 would be enough for it. The icons are decorative, so they have no contrast requirement either. If they carried information, they would need 3:1 under 1.4.11 Non-text Contrast.',
       Broken: () => <ExerciseCards lowContrast />,
       Fixed: () => <ExerciseCards lowContrast={false} />,
+    },
+    {
+      id: 'resize-text',
+      sc: '1.4.4',
+      title: 'Resize Text',
+      level: 'AA',
+      criterion:
+        'Except for captions and images of text, text can be resized without assistive technology up to 200 percent without loss of content or functionality.',
+      description:
+        'The café menu sizes its text in viewport units (vw), so that the text grows and shrinks with the window and always seems to fit the board. But browser zoom makes the viewport narrower in CSS pixels, so text in vw does not grow when the user zooms in: at 200% it is exactly as small as before. People with low vision rely on zoom to read, and here it does nothing. In a narrow window the text also gets tiny, and zooming does not help with that either.',
+      howToTest:
+        'Zoom in to 200% with Ctrl and + (Command and + on a Mac) and compare the menu with the text around the example. The page text doubles, but the menu text stays the same size on screen. Firefox\'s Zoom Text Only and the font size setting in Chrome do not change it either. Make the window narrower and the menu text shrinks. In the fixed version the text is sized in rem, as MUI\'s Typography does, so it grows with every kind of zoom and text resizing. In a 1600px wide window, both versions look the same at 100%.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html',
+      note:
+        'Axe has no rule for text sized in viewport units, so automated tools do not find this failure. Pinch zoom on a phone or a touchpad does make the text bigger, because it magnifies the whole screen, but then users have to scroll in two directions to read each line. Text that follows the window size is fine if it also grows with zoom, for example a size that adds rem and vw together. Text sized in px also passes, because browser zoom enlarges px too. But px ignores the font size that users can set in their browser settings, so rem, which MUI uses, is the better choice.',
+      Broken: () => <HedgehogCafe viewportText />,
+      Fixed: () => <HedgehogCafe viewportText={false} />,
     },
   ],
 }
