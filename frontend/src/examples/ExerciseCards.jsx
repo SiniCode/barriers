@@ -89,7 +89,7 @@ const ExerciseCards = ({ lowContrast }) => {
             <Icon sx={{ fontSize: '4rem' }} />
             <Box aria-live="polite" aria-atomic="true">
               <Box key={index}>
-                <Typography variant="h5" component="h4" sx={{ fontWeight: 700 }}>
+                <Typography variant="h6" component="h4" sx={{ fontWeight: 700 }}>
                   {name}
                 </Typography>
                 <Typography>{`Exercise ${index + 1} of ${exercises.length}`}</Typography>

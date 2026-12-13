@@ -63,6 +63,7 @@ frontend/src/
   criterion: '...',               // the success criterion text, quoted exactly from WCAG 2.2
   criterionList: [{ term, text }],// optional: the criterion's bulleted list (e.g. 1.1.1 exceptions);
                                   // term is optional (1.3.5's list items have none)
+  criterionAfter: '...',          // optional: criterion text after the list (e.g. 1.4.10's exception)
   criterionLinks: [{ text, href }],// optional: links for sections the criterion refers to, shown
                                   // after the Understanding link (the quote stays plain text)
   description: '...',             // what is broken and why it is a barrier
@@ -95,10 +96,11 @@ number (see `RainRetreat.jsx`).
 ### Whole-page criteria
 
 Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled, 2.4.1
-Bypass Blocks, 1.4.10 Reflow, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
+Bypass Blocks, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
 a box. Use `ExampleFrame` with a `srcDoc` document, which has its own `<html lang>` and `<title>`.
-(1.3.4 Orientation is not one of them: it applies to any content, so a component can fail it
-with an orientation media query that responds to the real viewport.)
+(1.3.4 Orientation and 1.4.10 Reflow are not among them: they apply to any content, so a
+component can fail them in the box. 1.3.4 uses an orientation media query that responds to the
+real viewport; 1.4.10 scrolls sideways in its own keyboard-focusable region, so the page does not.)
 `ExampleFrame`:
 
 - has a required `title`, announced by screen readers
@@ -193,7 +195,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

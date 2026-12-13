@@ -9,6 +9,7 @@ import RainRetreat from '../examples/RainRetreat.jsx'
 import ExerciseCards from '../examples/ExerciseCards.jsx'
 import HedgehogCafe from '../examples/HedgehogCafe.jsx'
 import WisdomMachine from '../examples/WisdomMachine.jsx'
+import VillageFair from '../examples/VillageFair.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -268,6 +269,29 @@ const perceivable = {
         'Axe cannot tell whether an image contains text, so automated tools do not find this failure. Text alternatives keep the images from failing 1.1.1 Non-text Content, but they do not help people who see the images. They are also a second copy of the text, which gets out of sync when someone updates the image and forgets the text alternative, or the other way round. Text drawn on a canvas, a PNG exported from a design tool and an SVG with text converted to outlines are all images of text. Logos and brand names are examples of allowed exceptions, because their look is essential. Text that is part of a picture with significant other visual content, such as a sign in a photo, does not count as an image of text.',
       Broken: () => <WisdomMachine imagesOfText />,
       Fixed: () => <WisdomMachine imagesOfText={false} />,
+    },
+    {
+      id: 'reflow',
+      sc: '1.4.10',
+      title: 'Reflow',
+      level: 'AA',
+      criterion:
+        'Content can be presented without loss of information or functionality, and without requiring scrolling in two dimensions for:',
+      criterionList: [
+        { text: 'Vertical scrolling content at a width equivalent to 320 CSS pixels;' },
+        { text: 'Horizontal scrolling content at a height equivalent to 256 CSS pixels;' },
+      ],
+      criterionAfter:
+        'Except for parts of the content which require two-dimensional layout for usage or meaning.',
+      description:
+        'The Village Fair card shows the programme next to a welcome text. In the failing version the two columns stay side by side at every width: the welcome text has a fixed width in pixels, and the event names are kept on one line with Typography\'s noWrap, which cuts off what does not fit with an ellipsis. In a wide window this looks tidy. But people with low vision zoom in, and at 400% zoom the page is only 320 CSS pixels wide. Then every line of the welcome text has to be scrolled sideways to read it, while the page itself scrolls down, and the end of each event name is lost. Scrolling sideways does not bring the names back. Screen readers still read the full names, so the lost text affects only people who see the screen.',
+      howToTest:
+        'In a window about 1280px wide, zoom in to 400% with Ctrl and + (Command and + on a Mac), or make the window 320px wide (in Chrome\'s developer tools, use the device toolbar). The welcome text runs past the edge of the card: scroll it sideways with Shift and the mouse wheel, or press Tab to focus the programme and use the arrow keys. The event names end in "…" and cannot be read in full. In the fixed version the columns are stacked below each other on narrow screens, with MUI\'s responsive Stack direction, and the event names wrap onto more lines. At 100% zoom in a wide window, both versions look the same.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/reflow.html',
+      note:
+        'Axe does not test reflow, so automated tools do not find this failure. To keep the failure inside the example, the failing version scrolls in its own box instead of making the whole page scroll sideways. A page that is wider than the screen fails in the same way. Content whose meaning depends on a two-dimensional layout, such as data tables, maps and diagrams, may scroll in two directions. Another common way to fail is to hide content on small screens, for example a side panel with display: { xs: \'none\', md: \'block\' }: the layout reflows, but the content is lost. The page around the example reflows, because MUI\'s Container is fluid and long words wrap.',
+      Broken: () => <VillageFair fixedWidth />,
+      Fixed: () => <VillageFair fixedWidth={false} />,
     },
   ],
 }

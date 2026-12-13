@@ -131,6 +131,7 @@ const FailureDemo = ({ failure }) => {
                 ))}
               </Box>
             )}
+            {failure.criterionAfter && <Typography sx={{ mt: 1 }}>{failure.criterionAfter}</Typography>}
           </Box>
           <Box sx={{ mt: 2 }}>
             <Typography variant="body2">Source:</Typography>
