@@ -8,6 +8,7 @@ import RobotNamer from '../examples/RobotNamer.jsx'
 import RainRetreat from '../examples/RainRetreat.jsx'
 import ExerciseCards from '../examples/ExerciseCards.jsx'
 import HedgehogCafe from '../examples/HedgehogCafe.jsx'
+import WisdomMachine from '../examples/WisdomMachine.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -240,6 +241,33 @@ const perceivable = {
         'Axe has no rule for text sized in viewport units, so automated tools do not find this failure. Pinch zoom on a phone or a touchpad does make the text bigger, because it magnifies the whole screen, but then users have to scroll in two directions to read each line. Text that follows the window size is fine if it also grows with zoom, for example a size that adds rem and vw together. Text sized in px also passes, because browser zoom enlarges px too. But px ignores the font size that users can set in their browser settings, so rem, which MUI uses, is the better choice.',
       Broken: () => <HedgehogCafe viewportText />,
       Fixed: () => <HedgehogCafe viewportText={false} />,
+    },
+    {
+      id: 'images-of-text',
+      sc: '1.4.5',
+      title: 'Images of Text',
+      level: 'AA',
+      criterion:
+        'If the technologies being used can achieve the visual presentation, text is used to convey information rather than images of text except for the following:',
+      criterionList: [
+        {
+          term: 'Customizable',
+          text: 'The image of text can be visually customized to the user\'s requirements;',
+        },
+        {
+          term: 'Essential',
+          text: 'A particular presentation of text is essential to the information being conveyed.',
+        },
+      ],
+      description:
+        'A retro pixel-font button pokes a sage, who answers with a proverb on a handwritten paper slip. To get the look exactly right, the failing version draws the button label and the slips on a canvas and shows them as images. The browser could show the same fonts, colors and paper effect as real text, so the images are not needed. Text in an image cannot be adapted: people with low vision, dyslexia or light sensitivity cannot change its size, font, spacing or colors, it does not wrap, and it gets blurry when zoomed in. The label image has alt text, and each slip image is followed by the same proverb as visually hidden text, so screen readers read the same thing in both versions.',
+      howToTest:
+        'Press Poke the sage button. Try to select the text of a proverb: in the failing version you can only drag the image. Turn on forced colors (a Contrast theme in Windows, or forced-colors emulation in the Rendering tab of Chrome\'s developer tools): the fixed version takes the system colors, but the images keep their navy, gold and cream. Set a larger font size in the browser settings, or use Zoom Text Only in Firefox: the fixed text grows, the images do not. Apply a text spacing bookmarklet: the images do not change. In a 320px wide window the slip image shrinks, and its text with it. In the fixed version the text is real text with web fonts (Press Start 2P and Caveat), and the paper look comes from CSS: a background color, a border, a shadow and a slight rotation.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html',
+      note:
+        'Axe cannot tell whether an image contains text, so automated tools do not find this failure. Text alternatives keep the images from failing 1.1.1 Non-text Content, but they do not help people who see the images. They are also a second copy of the text, which gets out of sync when someone updates the image and forgets the text alternative, or the other way round. Text drawn on a canvas, a PNG exported from a design tool and an SVG with text converted to outlines are all images of text. Logos and brand names are examples of allowed exceptions, because their look is essential. Text that is part of a picture with significant other visual content, such as a sign in a photo, does not count as an image of text.',
+      Broken: () => <WisdomMachine imagesOfText />,
+      Fixed: () => <WisdomMachine imagesOfText={false} />,
     },
   ],
 }
