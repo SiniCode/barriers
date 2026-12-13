@@ -1,6 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { AppBar, Box, Button, Container, SvgIcon, Toolbar, Typography } from '@mui/material'
+import {
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Link as MuiLink,
+  SvgIcon,
+  Toolbar,
+  Typography,
+} from '@mui/material'
 import principles from '../failures/index.js'
 import ExternalLink from './ExternalLink.jsx'
 
@@ -155,8 +164,21 @@ const Layout = () => {
         <Outlet />
       </Container>
       <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider' }}>
-        <Container maxWidth="md" sx={{ py: 3 }}>
-          <Typography sx={{ textAlign: 'right' }}>
+        <Container
+          maxWidth="md"
+          sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: 3, py: 3 }}
+        >
+          {/* licenses.txt is written by the production build (build.license in
+              vite.config.js), so the dev server has no such file. A plain link, not a router
+              Link, because it is a file, not a route. BASE_URL keeps it working in a subfolder. */}
+          {import.meta.env.PROD && (
+            <Typography>
+              <MuiLink href={`${import.meta.env.BASE_URL}licenses.txt`}>
+                Third-party licenses
+              </MuiLink>
+            </Typography>
+          )}
+          <Typography>
             <ExternalLink href="https://github.com/SiniCode/barriers">
               Source code on GitHub
             </ExternalLink>

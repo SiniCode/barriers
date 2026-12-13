@@ -181,7 +181,10 @@ In `frontend/`:
 
 - `npm run dev` starts the dev server (proxies `/api` to the backend on port 3001)
 - `npm run lint` runs oxlint
-- `npm run build` makes a production build
+- `npm run build` makes a production build, including `dist/licenses.txt` with the licenses
+  of all bundled npm packages (`build.license`). The footer links to it in production builds
+  only. THIRD_PARTY_LICENSES.md lists only material copied into the repo (the favicon, whose
+  MIT notice is also an XML comment inside the SVG, and the WCAG texts).
 
 In `backend/`: `npm run dev`.
 

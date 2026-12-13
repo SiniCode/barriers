@@ -54,4 +54,5 @@ In `backend/`: `npm run dev` (restarts on changes) or `npm start`.
 ## License
 
 [MIT](LICENSE). Third-party assets, and the success criterion texts quoted from W3C WCAG 2.2,
-are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). The licenses of the npm
+packages bundled into the site are written to `frontend/dist/licenses.txt` by `npm run build`.
