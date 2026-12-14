@@ -12,6 +12,7 @@ import WisdomMachine from '../examples/WisdomMachine.jsx'
 import VillageFair from '../examples/VillageFair.jsx'
 import HamsterDay from '../examples/HamsterDay.jsx'
 import RecipeFinder from '../examples/RecipeFinder.jsx'
+import DragonCare from '../examples/DragonCare.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -346,6 +347,39 @@ const perceivable = {
         'Axe does not change text spacing, so automated tools do not find this failure. Axe does flag inline styles that set letter-spacing, word-spacing or line-height with !important, because they could stop users from changing the spacing, but stylesheets that do the same are not checked. Other common ways to fail are text in a box with a fixed height in pixels, buttons and tabs with a fixed width and no wrapping, and text positioned absolutely on top of other content. The criterion does not require content to have this spacing by default: it requires that nothing is lost when a user sets it.',
       Broken: () => <RecipeFinder fixedSize />,
       Fixed: () => <RecipeFinder fixedSize={false} />,
+    },
+    {
+      id: 'content-on-hover-or-focus',
+      sc: '1.4.13',
+      title: 'Content on Hover or Focus',
+      level: 'AA',
+      criterion:
+        'Where receiving and then removing pointer hover or keyboard focus triggers additional content to become visible and then hidden, the following are true:',
+      criterionList: [
+        {
+          term: 'Dismissible',
+          text: 'A mechanism is available to dismiss the additional content without moving pointer hover or keyboard focus, unless the additional content communicates an input error or does not obscure or replace other content;',
+        },
+        {
+          term: 'Hoverable',
+          text: 'If pointer hover can trigger the additional content, then the pointer can be moved over the additional content without the additional content disappearing;',
+        },
+        {
+          term: 'Persistent',
+          text: 'The additional content remains visible until the hover or focus trigger is removed, the user dismisses it, or its information is no longer valid.',
+        },
+      ],
+      criterionAfter:
+        'Exception: The visual presentation of the additional content is controlled by the user agent and is not modified by the author.',
+      description:
+        'The dragon care finder fails two of the three conditions of this criterion. First, the search field shows search tips when it gets focus, and the tips cover the top of the results. In the failing version only leaving the field closes them, so the results that update as you type stay hidden while you type. This matters most to people who zoom in, because the tips then cover a large part of what they can see. Second, each care card has words to know as chips, and hovering over a chip shows its definition in a tooltip. In the failing version the tooltips have MUI\'s disableInteractive prop, so a tooltip closes as soon as the pointer leaves the chip. People who use screen magnifiers see only part of the screen and have to move the pointer to pan the view, so they cannot read a long definition that does not fit in their view.',
+      howToTest:
+        'Start typing into the Dragon type field: the tips cover the result count and the top of the first card. Press Escape. In the failing version nothing happens, and in the fixed version the tips close and focus stays in the field. Then point at the "Hoard rotation" chip in the Ember dragon card and move the pointer up onto its tooltip. In the failing version the tooltip disappears, and in the fixed version it stays open while the pointer is on it. Pressing a chip shows its illustration in the card in both versions.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html',
+      note:
+        'Automated tools cannot test hover and focus behavior, so they do not find these failures. MUI\'s Tooltip meets all three conditions by default: it closes with Escape, the pointer can be moved onto it, and it stays open until the pointer or focus leaves. The third condition, persistent, fails when content disappears by itself after a timeout. The browser\'s own tooltip for the title attribute is an exception, because the browser controls it. The search tips are also connected to the field with aria-describedby, so screen readers read them in both versions.',
+      Broken: () => <DragonCare broken />,
+      Fixed: () => <DragonCare broken={false} />,
     },
   ],
 }

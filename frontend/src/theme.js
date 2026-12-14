@@ -125,6 +125,19 @@ const theme = createTheme({
     MuiCheckbox: noFocusRipple,
     MuiRadio: noFocusRipple,
     MuiSwitch: noFocusRipple,
+    // MUI's tooltip is slightly transparent (grey 700 at 92%), so text under it shows
+    // through, and its 11px text is small for long content. This one is opaque grey 800
+    // (white text 10:1) with body2-sized text. The transparent border shows in forced
+    // colors, where the background is dropped.
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: {
+          backgroundColor: '#424242',
+          fontSize: '0.875rem',
+          border: '1px solid transparent',
+        },
+      },
+    },
     MuiAppBar: {
       styleOverrides: {
         root: { borderBottom: '1px solid transparent' },

@@ -168,6 +168,8 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   needed: `motion: { reducedMotion: 'system' }` makes MUI's own transitions skip their
   JavaScript timers (otherwise an opening Accordion stays clipped for 300ms), and the CSS rule
   in `MuiCssBaseline` covers ripples and everything that is not an MUI transition.
+- **Tooltips** are opaque `#424242` (white text 10:1) with 0.875rem text, instead of MUI's
+  92% transparent grey with 11px text, and get a transparent border for forced colors.
 - **Status messages** (4.1.3) use `aria-live="polite"` and `aria-atomic="true"` on an ordinary
   paragraph, not `role="status"`. Orca reads a status role as "status bar" without its text in
   browse mode, so users moving through the page would miss the current message.
@@ -199,7 +201,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 1.4.13, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.
