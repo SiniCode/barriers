@@ -11,6 +11,7 @@ import HedgehogCafe from '../examples/HedgehogCafe.jsx'
 import WisdomMachine from '../examples/WisdomMachine.jsx'
 import VillageFair from '../examples/VillageFair.jsx'
 import HamsterDay from '../examples/HamsterDay.jsx'
+import RecipeFinder from '../examples/RecipeFinder.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -320,6 +321,31 @@ const perceivable = {
         'Axe does not check the contrast of icons or other non-text content, so automated tools do not find this failure. Icons count as non-text content even when they are drawn with a font. The same 3:1 applies to everything that shows a control or its state, such as checkbox outlines, the track of a switch, the selected state of a toggle button, and the border of a text field when that border is the only thing that shows where the field is.',
       Broken: () => <HamsterDay lowContrast />,
       Fixed: () => <HamsterDay lowContrast={false} />,
+    },
+    {
+      id: 'text-spacing',
+      sc: '1.4.12',
+      title: 'Text Spacing',
+      level: 'AA',
+      criterion:
+        'In content implemented using markup languages that support the following text style properties, no loss of content or functionality occurs by setting all of the following and by changing no other style property:',
+      criterionList: [
+        { text: 'Line height (line spacing) to at least 1.5 times the font size;' },
+        { text: 'Spacing following paragraphs to at least 2 times the font size;' },
+        { text: 'Letter spacing (tracking) to at least 0.12 times the font size;' },
+        { text: 'Word spacing to at least 0.16 times the font size.' },
+      ],
+      criterionAfter:
+        'Exception: Human languages and scripts that do not make use of one or more of these text style properties in written text can conform using only the properties that exist for that combination of language and script.',
+      description:
+        'The recipe finder has filter chips next to recipe cards. With the default spacing everything fits. But people with dyslexia or low vision often read more easily with more space between lines, letters and words, and set it with a browser extension or their own style sheet. In the failing version two common habits then lose text. The chips have a fixed width and keep MUI\'s default label, which stays on one line and ends in an ellipsis when it does not fit: "Without peanuts" becomes "Without pea…", which reads like a filter for peas. The cards have a fixed height so that they line up, and MUI\'s Card hides whatever does not fit, so the last line of every card disappears. That line lists the allergens. Screen readers still read all the text, so the loss affects only people who see the screen.',
+      howToTest:
+        'Compare the filter chips and the recipe cards with the switch "Apply WCAG text spacing to this example" on and off. It sets the four values of the criterion inside the example, in the same way as the text spacing bookmarklets and browser extensions used for testing, which you can also use on the whole page. With the switch on, the cards lose their "Contains" line and some filter labels are cut off. In the fixed version the chip labels wrap onto two lines and the cards grow to fit their text. The switch stays on when you switch between the versions.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html',
+      note:
+        'Axe does not change text spacing, so automated tools do not find this failure. Axe does flag inline styles that set letter-spacing, word-spacing or line-height with !important, because they could stop users from changing the spacing, but stylesheets that do the same are not checked. Other common ways to fail are text in a box with a fixed height in pixels, buttons and tabs with a fixed width and no wrapping, and text positioned absolutely on top of other content. The criterion does not require content to have this spacing by default: it requires that nothing is lost when a user sets it.',
+      Broken: () => <RecipeFinder fixedSize />,
+      Fixed: () => <RecipeFinder fixedSize={false} />,
     },
   ],
 }
