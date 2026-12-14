@@ -10,6 +10,7 @@ import ExerciseCards from '../examples/ExerciseCards.jsx'
 import HedgehogCafe from '../examples/HedgehogCafe.jsx'
 import WisdomMachine from '../examples/WisdomMachine.jsx'
 import VillageFair from '../examples/VillageFair.jsx'
+import HamsterDay from '../examples/HamsterDay.jsx'
 
 const perceivable = {
   path: 'perceivable',
@@ -292,6 +293,33 @@ const perceivable = {
         'Axe does not test reflow, so automated tools do not find this failure. To keep the failure inside the example, the failing version scrolls in its own box instead of making the whole page scroll sideways. A page that is wider than the screen fails in the same way. Content whose meaning depends on a two-dimensional layout, such as data tables, maps and diagrams, may scroll in two directions. Another common way to fail is to hide content on small screens, for example a side panel with display: { xs: \'none\', md: \'block\' }: the layout reflows, but the content is lost. The page around the example reflows, because MUI\'s Container is fluid and long words wrap.',
       Broken: () => <VillageFair fixedWidth />,
       Fixed: () => <VillageFair fixedWidth={false} />,
+    },
+    {
+      id: 'non-text-contrast',
+      sc: '1.4.11',
+      title: 'Non-text Contrast',
+      level: 'AA',
+      criterion:
+        'The visual presentation of the following have a contrast ratio of at least 3:1 against adjacent color(s):',
+      criterionList: [
+        {
+          term: 'User Interface Components',
+          text: 'Visual information required to identify user interface components and states, except for inactive components or where the appearance of the component is determined by the user agent and not modified by the author;',
+        },
+        {
+          term: 'Graphical Objects',
+          text: 'Parts of graphics required to understand the content, except when a particular presentation of graphics is essential to the information being conveyed.',
+        },
+      ],
+      description:
+        'Pip the hamster is looked after with three round icon buttons in soft pastel green, pink and blue, with white icons. The icon is the only thing that shows what each button does, and that it is a button at all, so it needs at least 3:1 against the color next to it, which is the button\'s background. White on these pastels is only 1.54–1.81:1, and 1.34–1.86:1 on hover. The pastel shapes are no help either, because they have the same low contrast against the white page. People with low vision, people who see contrast less well as they get older, and anyone using a phone in sunlight may see three pale blobs, or nothing at all. The buttons have names for screen readers in both versions, so only the visual presentation fails.',
+      howToTest:
+        'Look at the buttons and try to tell what each one does, then compare them with the fixed version. To measure, use a color picker tool, such as the Colour Contrast Analyser, to pick the icon color and the button color, or read the colors from the button\'s styles in your browser\'s developer tools. In the fixed version each button keeps its pastel color, and its icon is a dark shade of the same color, with at least 4.14:1 against the button and 4.02:1 against its hover color. The button shapes still have only 1.54–1.81:1 against the page, and that is allowed: a control with a visible icon or text does not need a visible boundary.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html',
+      note:
+        'Axe does not check the contrast of icons or other non-text content, so automated tools do not find this failure. Icons count as non-text content even when they are drawn with a font. The same 3:1 applies to everything that shows a control or its state, such as checkbox outlines, the track of a switch, the selected state of a toggle button, and the border of a text field when that border is the only thing that shows where the field is.',
+      Broken: () => <HamsterDay lowContrast />,
+      Fixed: () => <HamsterDay lowContrast={false} />,
     },
   ],
 }

@@ -6,6 +6,9 @@ const purple = '#3F196B'
 const lightPurple = '#6428A9'
 const lavender = '#F2EDF8'
 const lavenderHover = '#E2D6EF'
+// Border of outlined text inputs, 5.7:1 on white (the same as MUI's text.secondary).
+// MUI's default rgba(0, 0, 0, 0.23) is 1.7:1 and fails 1.4.11 Non-text Contrast.
+const inputBorder = 'rgba(0, 0, 0, 0.6)'
 
 // Windows High Contrast and similar modes replace colors with system colors and drop
 // background colors. Styles inside this media query keep states and boundaries visible.
@@ -87,6 +90,19 @@ const theme = createTheme({
             },
           },
         },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        // MUI resets the hover border to its pale default on touch screens. The reset is
+        // replaced here, leaving the focus, error and disabled borders alone.
+        root: {
+          '@media (hover: none)': {
+            '&:hover:not(.Mui-focused, .Mui-error, .Mui-disabled) .MuiOutlinedInput-notchedOutline':
+              { borderColor: inputBorder },
+          },
+        },
+        notchedOutline: { borderColor: inputBorder },
       },
     },
     MuiLink: {

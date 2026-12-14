@@ -158,6 +158,10 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   The click ripple is kept.
 - **Toggle selected state** is purple with white text. MUI's default (about 1.2:1) fails
   1.4.11 Non-text Contrast.
+- **Text field borders** are `rgba(0,0,0,0.6)` (5.7:1, the same as MUI's `text.secondary`) instead
+  of MUI's 0.23 (1.7:1), for 1.4.11. MUI resets the hover border to its pale default on touch
+  screens with a more specific selector, so the theme replaces that reset too, without
+  touching the focus, error and disabled borders.
 - **Forced colors:** the selected toggle uses `Highlight`/`HighlightText`, contained buttons get a
   `ButtonText` border, and the app bar has a transparent bottom border.
 - **Reduced motion:** ripples hidden, transitions and animations made instant. Both parts are
@@ -195,7 +199,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 2.1.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.
