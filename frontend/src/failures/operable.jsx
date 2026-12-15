@@ -1,5 +1,6 @@
 import CatEditor from '../examples/CatEditor.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
+import WitchInbox from '../examples/WitchInbox.jsx'
 
 const operable = {
   path: 'operable',
@@ -41,6 +42,38 @@ const operable = {
         'Changing what Tab does is allowed if there is another way out with the keyboard and users are told about it. If the editor did not need Tab for indenting, leaving the key alone would be simpler still. The automatic release is only a safety feature of this website: real keyboard traps do not open by themselves. Automated tools such as axe do not find this failure. Other common traps are dialogs that keep focus inside but can be closed only with a mouse, and embedded content such as maps and media players.',
       Broken: () => <CatEditor trap />,
       Fixed: () => <CatEditor trap={false} />,
+    },
+    {
+      id: 'character-key-shortcuts',
+      sc: '2.1.4',
+      title: 'Character Key Shortcuts',
+      level: 'A',
+      criterion:
+        'If a keyboard shortcut is implemented in content using only letter (including upper- and lower-case letters), punctuation, number, or symbol characters, then at least one of the following is true:',
+      criterionList: [
+        {
+          term: 'Turn off',
+          text: 'A mechanism is available to turn the shortcut off;',
+        },
+        {
+          term: 'Remap',
+          text: 'A mechanism is available to remap the shortcut to include one or more non-printable keyboard keys (e.g., Ctrl, Alt);',
+        },
+        {
+          term: 'Active only on focus',
+          text: 'The keyboard shortcut for a user interface component is only active when that component has focus.',
+        },
+      ],
+      description:
+        'This inbox has single-letter shortcuts, as many email apps do. They work wherever focus is in the inbox, except in the search field, and the failing version has no way to turn them off or change them. Speech input software can send spoken words to the page as key presses, so one word or a conversation in the background can set off several actions at once. The same happens to people who press keys by accident, for example because of a tremor.',
+      howToTest:
+        'Imagine that you use speech input and want to search for "wands", but focus is still on the Next button. Move to the Next button with the Tab key and press Enter. Then type "wands" without moving focus, to imitate what the speech software would send. In the failing version, one message is archived, another is deleted and a third gets a star. In the fixed version, turn off the Single-key shortcuts switch and repeat the test: nothing happens. Restore all messages resets the inbox. If you use a screen reader, test in focus mode, because in browse mode the screen reader uses single letters for its own commands.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html',
+      note:
+        'In real web apps, shortcuts like these usually work on the whole page. Here they work only inside the example, so that they do not disturb the rest of this page. This is still a failure: the inbox is not a single component but a group of them, and a shortcut such as D for Delete works even when focus is on another button. Shortcuts that include a key such as Ctrl or Alt are not covered by this criterion. Automated tools such as axe do not find this failure.',
+      screenReaderModes: true,
+      Broken: () => <WitchInbox canTurnOff={false} />,
+      Fixed: () => <WitchInbox canTurnOff />,
     },
   ],
 }
