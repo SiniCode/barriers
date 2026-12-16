@@ -59,7 +59,9 @@ const Home = () => (
         <strong>NVDA:</strong> NVDA+Space switches between browse mode and focus mode.
       </ListItem>
       <ListItem sx={{ display: 'list-item', p: 0, mb: 1 }}>
-        <strong>Orca:</strong> Orca+A switches between browse mode and focus mode.
+        <strong>Orca:</strong> Orca+A switches between browse mode and focus mode. Orca may switch
+        back when focus moves. To stay in focus mode, press Orca+A twice quickly. To return to
+        browse mode, press Orca+A once.
       </ListItem>
       <ListItem sx={{ display: 'list-item', p: 0, mb: 1 }}>
         <strong>JAWS:</strong> press Enter on the control to turn forms mode on, and Escape or

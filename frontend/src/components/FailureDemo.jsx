@@ -36,14 +36,13 @@ const FailureDemo = ({ failure }) => {
       <Typography sx={{ mb: 1 }}>{failure.description}</Typography>
       <Typography sx={{ mb: 2 }}>
         <strong>How to test:</strong> {failure.howToTest}
-        {/* For examples operated with arrow keys, where the screen reader may stay in browse mode */}
+        {/* For examples where the keys work differently in the browse mode of a screen reader */}
         {failure.screenReaderModes && (
           <>
             {' '}
-            If the arrow keys read single letters instead of operating the control, the screen
-            reader is in browse mode. See{' '}
+            See{' '}
             <Link component={RouterLink} to="/#screen-readers">
-              how to switch to focus mode
+              how to switch between browse mode and focus mode
             </Link>
             .
           </>

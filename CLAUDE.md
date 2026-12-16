@@ -70,8 +70,9 @@ frontend/src/
   howToTest: '...',               // how the user can experience the failure
   understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html',
   note: '...',                    // optional, e.g. other criteria the example also fails
-  screenReaderModes: true,        // optional: for controls used with arrow keys, adds a sentence
-                                  // to howToTest linking to browse/focus mode help on the home page
+  screenReaderModes: true,        // optional: for examples whose keys work differently in browse
+                                  // mode, adds a sentence after howToTest linking to browse/focus
+                                  // mode help on the home page
   Broken: () => <RollDieExample broken />,
   Fixed: () => <RollDieExample broken={false} />,
 }

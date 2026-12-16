@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
   Box,
@@ -9,10 +9,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
+import { visuallyHidden } from '@mui/utils'
 import StarIcon from '@mui/icons-material/Star'
 
-// The order matters for the test in the failure data: after Next, typing "wands" archives
-// the second message, moves past the third, deletes the fourth and stars the fifth.
 const initialMessages = [
   { id: 1, sender: 'Coven Committee', subject: 'Full moon meeting: please bring a snack' },
   { id: 2, sender: 'Broom Safety Office', subject: 'Your broom is overdue for inspection' },
@@ -37,6 +36,7 @@ const WitchInbox = ({ canTurnOff }) => {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('')
   const [shortcutsOn, setShortcutsOn] = useState(true)
+  const listLabelId = useId()
   const listRef = useRef(null)
   const currentRef = useRef(null)
   const restoreRef = useRef(null)
@@ -100,6 +100,17 @@ const WitchInbox = ({ canTurnOff }) => {
     if (focusInList) (currentRef.current ?? restoreRef.current).focus()
   }
 
+  // The message is selected before it gets focus. Otherwise screen readers would read it as
+  // "not selected", because the browser moves focus already when the mouse button goes down.
+  const handleMessageClick = (event, id) => {
+    flushSync(() => {
+      setCurrentId(id)
+      setStatus('')
+    })
+    // No focus ring after a mouse click. The detail is 0 when a key or a screen reader clicks.
+    currentRef.current.focus(event.detail > 0 ? { focusVisible: false } : undefined)
+  }
+
   // The usual keys of a list box. They are not character keys, so they always work.
   const handleListKeyDown = (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
@@ -141,7 +152,7 @@ const WitchInbox = ({ canTurnOff }) => {
       </Typography>
       <Typography sx={{ mb: 1 }}>
         Choose the current message by clicking it, or with the Up and Down arrow keys in the
-        list.
+        Messages list.
       </Typography>
       <Typography sx={{ mb: 1 }}>
         Keyboard shortcuts for the current message: P previous, N next, S star, A archive, D
@@ -190,11 +201,14 @@ const WitchInbox = ({ canTurnOff }) => {
           ))}
         </Box>
 
+        <Typography id={listLabelId} sx={{ color: 'text.secondary', mb: 0.5 }}>
+          Messages
+        </Typography>
         {shown.length > 0 ? (
           // A list box is one tab stop: only the current message has tabIndex 0
           <Box
             role="listbox"
-            aria-label="Messages"
+            aria-labelledby={listLabelId}
             ref={listRef}
             onKeyDown={handleListKeyDown}
             sx={{ borderTop: '1px solid', borderTopColor: 'grey.600' }}
@@ -224,10 +238,9 @@ const WitchInbox = ({ canTurnOff }) => {
                     aria-selected={isCurrent}
                     tabIndex={isCurrent ? 0 : -1}
                     ref={isCurrent ? currentRef : undefined}
-                    onClick={() => {
-                      setCurrentId(item.id)
-                      setStatus('')
-                    }}
+                    // Stops the browser from moving focus before the click selects the message
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={(event) => handleMessageClick(event, item.id)}
                     sx={{
                       display: 'block',
                       width: '100%',
@@ -240,7 +253,11 @@ const WitchInbox = ({ canTurnOff }) => {
                     }}
                   >
                     <Typography component="span" variant="body2" sx={{ display: 'block' }}>
-                      {item.sender}
+                      From {item.sender}
+                      {/* A pause in speech, so that the sender does not run into the subject */}
+                      <Box component="span" sx={visuallyHidden}>
+                        ,
+                      </Box>
                     </Typography>{' '}
                     <Typography component="span" sx={{ display: 'block', fontWeight: 700 }}>
                       {item.subject}
@@ -262,12 +279,12 @@ const WitchInbox = ({ canTurnOff }) => {
           <Typography>No messages to show.</Typography>
         )}
 
-        <Typography aria-live="polite" aria-atomic="true" sx={{ mt: 2, minHeight: '1.5em' }}>
-          {status}
-        </Typography>
-        <Typography variant="body2" sx={{ mb: 2 }}>
+        <Typography variant="body2" sx={{ mt: 1, mb: 2 }}>
           Inbox: {countIn(messages, 'inbox')}. Archived: {countIn(messages, 'archive')}. Deleted:{' '}
           {countIn(messages, 'trash')}.
+        </Typography>
+        <Typography aria-live="polite" aria-atomic="true" sx={{ mb: 2, minHeight: '1.5em', color: 'primary.main' }}>
+          {status}
         </Typography>
         <Button ref={restoreRef} variant="outlined" onClick={restore}>
           Restore all messages
