@@ -88,16 +88,19 @@ const Page = ({ page, number, side, blankInPortrait }) => (
 
 // Previous page and Next page stay focusable at the ends of the book: aria-disabled
 // instead of disabled, so focus is not lost when the button you just pressed reaches the
-// end. Screen readers announce them as unavailable, and pressing them does nothing.
-const turnButton = (unavailable) => ({
+// end. Screen readers announce them as unavailable, and pressing them does nothing (and
+// shows no ripple, so that a press does not look like it did something).
+// The forced-colors rule is inside the aria-disabled selector, because a media query adds no
+// specificity: on its own it would lose to the selector's colors.
+const turnButton = {
   '&[aria-disabled="true"], &[aria-disabled="true"]:hover': {
     color: 'text.disabled',
     borderColor: 'action.disabledBackground',
     bgcolor: 'transparent',
     cursor: 'default',
+    '@media (forced-colors: active)': { color: 'GrayText', borderColor: 'GrayText' },
   },
-  '@media (forced-colors: active)': unavailable ? { color: 'GrayText', borderColor: 'GrayText' } : {},
-})
+}
 
 // A small picture book. Both versions show an open book with two pages side by side in
 // landscape when there is room, and one page at a time in portrait, like an e-reader, or in
@@ -202,16 +205,18 @@ const OctopusBook = ({ lockedToLandscape }) => {
         <Button
           variant="outlined"
           aria-disabled={atStart}
+          disableRipple={atStart}
           onClick={() => turn(-1)}
-          sx={turnButton(atStart)}
+          sx={turnButton}
         >
           Previous page
         </Button>
         <Button
           variant="outlined"
           aria-disabled={atEnd}
+          disableRipple={atEnd}
           onClick={() => turn(1)}
-          sx={turnButton(atEnd)}
+          sx={turnButton}
         >
           Next page
         </Button>
