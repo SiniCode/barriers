@@ -1,5 +1,6 @@
 import CatEditor from '../examples/CatEditor.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
+import PenguinStation from '../examples/PenguinStation.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 
@@ -118,6 +119,34 @@ const operable = {
         'The most familiar failures of this criterion are session timeouts that log users out or throw away what they have typed without warning them and letting them ask for more time, and pages that reload or move to another page by themselves after a delay. A message that closes by itself is a less obvious case, but the Understanding document counts "the expiration of a window of opportunity for a user to react" as a time limit. This time limit is not needed at all, so the fixed version simply leaves it out. The MUI Snackbar pauses its timer while the mouse pointer or keyboard focus is on it, but that helps only those who reach it in time. Automated tools such as axe do not find this failure.',
       Broken: () => <GhostTest timeLimit />,
       Fixed: () => <GhostTest timeLimit={false} />,
+    },
+    {
+      id: 'pause-stop-hide',
+      sc: '2.2.2',
+      title: 'Pause, Stop, Hide',
+      level: 'A',
+      criterion:
+        'For moving, blinking, scrolling, or auto-updating information, all of the following are true:',
+      criterionList: [
+        {
+          term: 'Moving, blinking, scrolling',
+          text: 'For any moving, blinking or scrolling information that (1) starts automatically, (2) lasts more than five seconds, and (3) is presented in parallel with other content, there is a mechanism for the user to pause, stop, or hide it unless the movement, blinking, or scrolling is part of an activity where it is essential; and',
+        },
+        {
+          term: 'Auto-updating',
+          text: 'For any auto-updating information that (1) starts automatically and (2) is presented in parallel with other content, there is a mechanism for the user to pause, stop, or hide it or to control the frequency of the update unless the auto-updating is part of an activity where it is essential.',
+        },
+      ],
+      description:
+        "Above the station news, the front page of a penguin weather station shows the day's forecast one time of day at a time and moves on to the next every 6 seconds. The failing version has Previous and Next buttons, but nothing to pause the forecast, and pressing Previous or Next only restarts the 6-second timer. People who read slowly or use a screen magnifier cannot finish reading one forecast before it changes, and people with attention-related disabilities cannot concentrate on the news while the forecast keeps changing. Screen reader users find the text changed under their reading position.",
+      howToTest:
+        'Press Open the station page and try to read both the forecast and the news under it. In the failing version the forecast keeps changing until it stops by itself after 100 seconds. Press Previous to go back to a time of day you missed: the forecast changes again 6 seconds later. In the fixed version, press Pause forecast. Moving keyboard focus into the forecast or pressing Previous or Next also pauses it until you press Play forecast, and the mouse pointer over it pauses it while the pointer is there. If you use a screen reader, read the forecast in browse mode. In the fixed version, press Next: the forecast pauses and the next time of day is announced while focus stays on the button.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html',
+      note:
+        'Previous and Next buttons are not a way to pause, stop or hide the forecast. Pausing only while the mouse pointer or keyboard focus is in the forecast would not be enough either, because screen reader users reading in browse mode do not move focus. With reduced motion the forecast changes without fading, but it still changes, so the failing version still fails. Real carousels usually go on forever: this one stops after 100 seconds only to keep this page usable. Automated tools such as axe do not find this failure.',
+      screenReaderModes: true,
+      Broken: () => <PenguinStation noPause />,
+      Fixed: () => <PenguinStation noPause={false} />,
     },
   ],
 }
