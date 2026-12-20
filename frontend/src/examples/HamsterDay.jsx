@@ -166,6 +166,8 @@ const HamsterDay = ({ lowContrast }) => {
                 bgcolor: hover,
                 '@media (hover: none)': { bgcolor: bg },
               },
+              // Forced colors drop the background, which would leave a bare icon
+              '@media (forced-colors: active)': { border: '1px solid ButtonText' },
             }}
           >
             <Icon sx={{ fontSize: '2rem' }} />
