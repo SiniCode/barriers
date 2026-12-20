@@ -164,7 +164,18 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   screens with a more specific selector, so the theme replaces that reset too, without
   touching the focus, error and disabled borders.
 - **Forced colors:** the selected toggle uses `Highlight`/`HighlightText`, contained buttons get a
-  `ButtonText` border, and the app bar has a transparent bottom border.
+  `ButtonText` border, and the app bar has a transparent bottom border. A media query adds no
+  specificity: put a forced-colors rule inside the selector whose colors it replaces (e.g.
+  inside `&[aria-disabled="true"]`), or that selector wins and the color is forced to the
+  default system color.
+- **Unavailable buttons** use `aria-disabled` instead of `disabled` when the button can be
+  unavailable while it has focus, for example when pressing it empties what it acts on, or
+  when focus is moved to it. A native `disabled` button drops focus to `<body>` and cannot be
+  focused. With `aria-disabled` the button stays a tab stop, screen readers announce it as
+  unavailable, and the click handler returns early. Style it under `&[aria-disabled="true"]`
+  (MUI's `.Mui-disabled` styles need the `disabled` prop), with `disableRipple` while it is
+  unavailable and `GrayText` text and border in forced colors (see `OctopusBook.jsx` and
+  `GhostTest.jsx`). Unavailable controls are exempt from 1.4.3 and 1.4.11.
 - **Reduced motion:** ripples hidden, transitions and animations made instant. Both parts are
   needed: `motion: { reducedMotion: 'system' }` makes MUI's own transitions skip their
   JavaScript timers (otherwise an opening Accordion stays clipped for 300ms), and the CSS rule
@@ -202,7 +213,7 @@ Don't try to open a browser; describe what to check instead.
 
 ## Status and next steps
 
-- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 1.4.13, 2.1.1, 2.1.2, 2.1.4, 3.1.1 and 4.1.2. (4.1.1 Parsing
+- Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 1.4.13, 2.1.1, 2.1.2, 2.1.4, 2.2.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

@@ -1,4 +1,5 @@
 import CatEditor from '../examples/CatEditor.jsx'
+import GhostTest from '../examples/GhostTest.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 
@@ -74,6 +75,49 @@ const operable = {
       screenReaderModes: true,
       Broken: () => <WitchInbox canTurnOff={false} />,
       Fixed: () => <WitchInbox canTurnOff />,
+    },
+    {
+      id: 'timing-adjustable',
+      sc: '2.2.1',
+      title: 'Timing Adjustable',
+      level: 'A',
+      criterion:
+        'For each time limit that is set by the content, at least one of the following is true:',
+      criterionList: [
+        {
+          term: 'Turn off',
+          text: 'The user is allowed to turn off the time limit before encountering it; or',
+        },
+        {
+          term: 'Adjust',
+          text: 'The user is allowed to adjust the time limit before encountering it over a wide range that is at least ten times the length of the default setting; or',
+        },
+        {
+          term: 'Extend',
+          text: 'The user is warned before time expires and given at least 20 seconds to extend the time limit with a simple action (for example, "press the space bar"), and the user is allowed to extend the time limit at least ten times; or',
+        },
+        {
+          term: 'Real-time Exception',
+          text: 'The time limit is a required part of a real-time event (for example, an auction), and no alternative to the time limit is possible; or',
+        },
+        {
+          term: 'Essential Exception',
+          text: 'The time limit is essential and extending it would invalidate the activity; or',
+        },
+        {
+          term: '20 Hour Exception',
+          text: 'The time limit is longer than 20 hours.',
+        },
+      ],
+      description:
+        'After you discard your answers, a message with a Restore discarded answers button appears below the buttons. In the failing version the message closes after 8 seconds, and your answers are lost for good. Many people need more time than that to notice the message and reach the button, such as people who read slowly or who use a screen reader, screen magnifier, switch device or voice control.',
+      howToTest:
+        'Answer some questions and press Discard answers. Then take some time to read the appearing message or to listen to it announced by a screen reader without moving focus to the message or hovering it. In the failing version the message is gone after 8 seconds. In the fixed version it stays until you restore your answers, close the message or press See your verdict. The answers are not saved or sent anywhere.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html',
+      note:
+        'The most familiar failures of this criterion are session timeouts that log users out or throw away what they have typed without warning them and letting them ask for more time, and pages that reload or move to another page by themselves after a delay. A message that closes by itself is a less obvious case, but the Understanding document counts "the expiration of a window of opportunity for a user to react" as a time limit. This time limit is not needed at all, so the fixed version simply leaves it out. The MUI Snackbar pauses its timer while the mouse pointer or keyboard focus is on it, but that helps only those who reach it in time. Automated tools such as axe do not find this failure.',
+      Broken: () => <GhostTest timeLimit />,
+      Fixed: () => <GhostTest timeLimit={false} />,
     },
   ],
 }
