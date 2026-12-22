@@ -1,4 +1,5 @@
 import CatEditor from '../examples/CatEditor.jsx'
+import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
@@ -147,6 +148,24 @@ const operable = {
       screenReaderModes: true,
       Broken: () => <PenguinStation noPause />,
       Fixed: () => <PenguinStation noPause={false} />,
+    },
+    {
+      id: 'three-flashes-or-below-threshold',
+      sc: '2.3.1',
+      title: 'Three Flashes or Below Threshold',
+      level: 'A',
+      criterion:
+        'Web pages do not contain anything that flashes more than three times in any one second period, or the flash is below the general flash and red flash thresholds.',
+      description:
+        'A flash is a pair of opposite changes in brightness. Brightness is measured as relative luminance, from 0% for black to 100% for white. It measures the amount of light, but our eyes notice changes in dark tones much more than in light ones, so a change does not have to be very big to count as a flash. A rise and a fall of 10 percentage points each are enough, as long as the darker state is below 80%. Content that flashes more than three times in one second can cause seizures in people with photosensitive epilepsy, even if it is on screen for only a moment. Flashes that are small or change the brightness only a little can stay below the flash thresholds, but flashes that fill a large part of the screen do not. This festival trailer opens with a fast montage of night shots, cut to the beat. The graph and the table show its brightness during the first second. In the failing version, each cut is a white flash transition, a ready-made effect in many video editors: the whole picture turns almost white for a moment between two dark shots, 5 times within that second. In the fixed version, the flash transitions are replaced with plain cuts. One flash is left, where a brightly lit stage comes between two darker shots, and that is within the limit.',
+      howToTest:
+        'This page shows no real flashing on purpose. Never create flashing content for any purpose, not even to test or demonstrate it: a single viewing can cause a seizure, and this criterion applies to all content on a page, even content that is there only as an example or behind a toggle. Instead, read the graph or the table and count the flashes within any one-second period. The failing version has 5 flashes, the fixed version 1. To check real video and animation, use a photosensitive epilepsy analysis tool, which measures the flashes and their size frame by frame.',
+      understandingUrl:
+        'https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html',
+      note:
+        'A warning such as "Contains flashing lights" before a video does not make it conform. The criterion has no exception for content with a warning, a warning is easy to miss, and many people do not know that they are photosensitive until they have a seizure. The content itself must stay within the limits. Reduced motion settings do not help either, because many people at risk have never turned them on. Automated tools such as axe do not find this failure.',
+      Broken: () => <FestivalTrailer flashTransitions />,
+      Fixed: () => <FestivalTrailer flashTransitions={false} />,
     },
   ],
 }
