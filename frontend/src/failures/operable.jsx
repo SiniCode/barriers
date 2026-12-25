@@ -2,6 +2,7 @@ import CatEditor from '../examples/CatEditor.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
+import PetRockEmporium from '../examples/PetRockEmporium.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 
@@ -166,6 +167,24 @@ const operable = {
         'A warning such as "Contains flashing lights" before a video does not make it conform. The criterion has no exception for content with a warning, a warning is easy to miss, and many people do not know that they are photosensitive until they have a seizure. The content itself must stay within the limits. Reduced motion settings do not help either, because many people at risk have never turned them on. Automated tools such as axe do not find this failure.',
       Broken: () => <FestivalTrailer flashTransitions />,
       Fixed: () => <FestivalTrailer flashTransitions={false} />,
+    },
+    {
+      id: 'bypass-blocks',
+      sc: '2.4.1',
+      title: 'Bypass Blocks',
+      level: 'A',
+      criterion:
+        'A mechanism is available to bypass blocks of content that are repeated on multiple Web pages.',
+      description:
+        'Like many online shops, the Pet Rock Emporium shows a long filter panel before the results, with 25 tab stops. Imagine that the same panel appears on every category and results page of the shop, even though this example shows only one. In the failing version there is no way past it: no skip link, and "Results" and the rock names only look like headings, so screen reader users cannot jump to them with heading navigation either. Keyboard users have to tab through every filter on every page before they reach the first rock. That is slow and tiring, and for people who use a switch device, each extra step can take several seconds and a lot of effort.',
+      howToTest:
+        'Put your mouse aside, move focus to the Failing version button above the example and count how many key presses it takes to reach the first Favorite button. Repeat the same process for the Fixed version. In the failing version it takes 26 presses. In the fixed version, the first Tab press shows a Skip to results link. Press Enter, then Tab once more to reach the first Favorite button. If you use a screen reader, also try jumping to the results by heading in browse mode (the H key in NVDA, JAWS and Orca).',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html',
+      note:
+        'Strictly, this example alone does not fail 2.4.1 because the criterion covers only blocks that are repeated on multiple pages. On a real shop site with the same panel on every page, it would fail. Any one of these is enough to pass, as long as it leads past the repeated block: a skip link to the content after it, a heading at the start of that content, or landmarks around the block and the content. Automated tools such as axe check only that a page has at least one of these somewhere, for example a single heading or a main landmark. They cannot tell whether any of them leads past the repeated block, so they miss this failure. Headings and landmarks help mainly screen reader users, so a skip link is still worth having for sighted keyboard users. Repeated blocks are often the site navigation, which this website skips with its own Skip to main content link: press Tab once at the top of the page to see it. Text styled to look like a heading but marked up as a paragraph is a very common mistake, and it also fails 1.3.1 Info and Relationships.',
+      screenReaderModes: true,
+      Broken: () => <PetRockEmporium noBypass />,
+      Fixed: () => <PetRockEmporium noBypass={false} />,
     },
   ],
 }

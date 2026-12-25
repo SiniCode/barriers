@@ -46,6 +46,9 @@ frontend/src/
     ExampleFrame.jsx iframe for examples that need a document of their own
   pages/         Home, PrinciplePage (generic), NotFound
   theme.js       MUI theme: colors, focus ring, forced colors, reduced motion
+  focusHighlight.js  sx styles for an element that focus is moved to (tabIndex -1): a fading
+                 lavender background, kept while focused with reduced motion, and an
+                 outline in forced colors
 ```
 
 ### Adding a failure
@@ -96,12 +99,15 @@ number (see `RainRetreat.jsx`).
 
 ### Whole-page criteria
 
-Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled, 2.4.1
-Bypass Blocks, 3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
+Criteria that apply to a whole page or site (3.1.1 Language of Page, 2.4.2 Page Titled,
+3.2.3, 3.2.4, 3.2.6, 2.4.5) cannot fail inside
 a box. Use `ExampleFrame` with a `srcDoc` document, which has its own `<html lang>` and `<title>`.
-(1.3.4 Orientation and 1.4.10 Reflow are not among them: they apply to any content, so a
-component can fail them in the box. 1.3.4 uses an orientation media query that responds to the
-real viewport; 1.4.10 scrolls sideways in its own keyboard-focusable region, so the page does not.)
+(1.3.4 Orientation, 1.4.10 Reflow and 2.4.1 Bypass Blocks are not among them: they apply to any
+content, so a component can fail them in the box. 1.3.4 uses an orientation media query that
+responds to the real viewport; 1.4.10 scrolls sideways in its own keyboard-focusable region, so
+the page does not. 2.4.1 uses a shop filter panel, a block that would repeat on every page, and
+the description asks the user to imagine the other pages. Its failing version has no skip link
+and no headings after the panel, because a heading on the results would itself be a bypass.)
 `ExampleFrame`:
 
 - has a required `title`, announced by screen readers
@@ -158,7 +164,9 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
 - **No focus ripple:** `disableFocusRipple` is a default prop for every MUI component that has it.
   The click ripple is kept.
 - **Toggle selected state** is purple with white text. MUI's default (about 1.2:1) fails
-  1.4.11 Non-text Contrast.
+  1.4.11 Non-text Contrast. Unselected toggles get `text.secondary` text and the text field
+  border color: MUI's `action.active` text is 4.48:1 on `grey.100` (fails 1.4.3), and its
+  `divider` border about 1.3:1.
 - **Text field borders** are `rgba(0,0,0,0.6)` (5.7:1, the same as MUI's `text.secondary`) instead
   of MUI's 0.23 (1.7:1), for 1.4.11. MUI resets the hover border to its pale default on touch
   screens with a more specific selector, so the theme replaces that reset too, without
@@ -214,7 +222,7 @@ Don't try to open a browser; describe what to check instead.
 ## Status and next steps
 
 - Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 1.4.13, 2.1.1, 2.1.2, 2.1.4, 2.2.1, 2.2.2, 2.3.1 (a static brightness graph and table, never real flashing),
-  3.1.1 and 4.1.2. (4.1.1 Parsing
+  2.4.1, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

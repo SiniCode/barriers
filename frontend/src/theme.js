@@ -9,6 +9,8 @@ const lavenderHover = '#E2D6EF'
 // Border of outlined text inputs, 5.7:1 on white (the same as MUI's text.secondary).
 // MUI's default rgba(0, 0, 0, 0.23) is 1.7:1 and fails 1.4.11 Non-text Contrast.
 const inputBorder = 'rgba(0, 0, 0, 0.6)'
+// MUI's text.secondary: 5.7:1 on white, 5.6:1 on grey.100
+const secondaryText = 'rgba(0, 0, 0, 0.6)'
 
 // Windows High Contrast and similar modes replace colors with system colors and drop
 // background colors. Styles inside this media query keep states and boundaries visible.
@@ -53,6 +55,11 @@ const theme = createTheme({
       ...noFocusRipple,
       styleOverrides: {
         root: {
+          // Unselected: MUI's action.active text is 4.48:1 on grey.100 (fails 1.4.3), and its
+          // divider border about 1.3:1. The disabled and grouped-button border rules are more
+          // specific and still win.
+          color: secondaryText,
+          borderColor: inputBorder,
           '&.Mui-selected, &.Mui-selected:hover': {
             backgroundColor: purple,
             color: '#ffffff',
