@@ -5,6 +5,7 @@ import PenguinStation from '../examples/PenguinStation.jsx'
 import PetRockEmporium from '../examples/PetRockEmporium.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
+import WizardTabs from '../examples/WizardTabs.jsx'
 
 const operable = {
   path: 'operable',
@@ -185,6 +186,23 @@ const operable = {
       screenReaderModes: true,
       Broken: () => <PetRockEmporium noBypass />,
       Fixed: () => <PetRockEmporium noBypass={false} />,
+    },
+    {
+      id: 'page-titled',
+      sc: '2.4.2',
+      title: 'Page Titled',
+      level: 'A',
+      criterion: 'Web pages have titles that describe topic or purpose.',
+      description:
+        'None of the four page titles says what the page is about. One is "Vite + React", the default of a new project, and one is "Untitled document", the default of an editor. Two pages are titled with only the name of the site, "The Bristle Workshop". The title is what browser tabs, the history, bookmarks and search results show, and it is the first thing a screen reader announces when a page opens. With titles like these, nobody can find the right page without opening them one by one. That costs extra effort especially for screen reader users, who have to start reading a page to learn what it is, and for people with memory or attention difficulties, who have to remember which tab was which.',
+      howToTest:
+        'Try to find the broom repair page from the tab names alone. In the failing version no tab name tells you which page is which, and two tabs sound the same. In the fixed version, the tab names describe the content of each page.With a screen reader, move through the tabs with the arrow keys and select one with Enter. You can also open the pages in new tabs to see how they look in the browser.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html',
+      note:
+        'This criterion concerns the whole page, so each page is a separate small document, shown here in a frame below mock browser tabs. Strictly, a framed document is part of the page around it, so this website does not fail 2.4.2. A page opened in a new tab is a real page with a failing title. Good titles start with what is specific to the page and end with the site name, so that they can still be told apart when a narrow tab cuts them off. In single-page applications, the title also has to be updated when the view changes.',
+      screenReaderModes: false,
+      Broken: () => <WizardTabs broken />,
+      Fixed: () => <WizardTabs broken={false} />,
     },
   ],
 }
