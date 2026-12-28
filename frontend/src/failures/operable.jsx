@@ -4,6 +4,7 @@ import GhostTest from '../examples/GhostTest.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
 import PetRockEmporium from '../examples/PetRockEmporium.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
+import SnowmanDresser from '../examples/SnowmanDresser.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 import WizardTabs from '../examples/WizardTabs.jsx'
 
@@ -203,6 +204,23 @@ const operable = {
       screenReaderModes: false,
       Broken: () => <WizardTabs broken />,
       Fixed: () => <WizardTabs broken={false} />,
+    },
+    {
+      id: 'focus-order',
+      sc: '2.4.3',
+      title: 'Focus Order',
+      level: 'A',
+      criterion:
+        'If a Web page can be navigated sequentially and the navigation sequences affect meaning or operation, focusable components receive focus in an order that preserves meaning and operability.',
+      description:
+        'The "Choose a hat" button opens a list of hats below it. In the failing version the list is an MUI Popper, which only places content on the screen. It is added at the end of the page in the code, and focus stays on the button. The next press of Tab leaves the example and goes to the success criterion button below it, and the hats come only after everything else on the page. Keyboard and screen reader users cannot find the hats where they expect them. When a hat is chosen, the list closes and focus is lost instead of returning to the button. Mouse users notice nothing wrong.',
+      howToTest:
+        'Using only the keyboard, move to "Choose a hat", press Enter, and try to reach the hats. In the failing version Tab moves past the hats, out of the example. In the fixed version focus moves to the selected hat: move between the hats with the arrow keys and choose one with Enter, or close the list with Escape, and focus returns to the button.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html',
+      note:
+        'MUI Popover, Menu and Dialog move focus into the content that opens and return it when the content closes. Popper does neither, so with Popper the developer has to manage focus. Another common way to fail this criterion is a positive tabIndex. Elements with a positive tabIndex come first in the focus order of the whole page, before everything without one, so numbering a few fields to fix their order usually breaks the order of everything else. Usually the best approach is to put the elements in the right order in the code instead, and use only tabIndex 0 or -1.',
+      Broken: () => <SnowmanDresser broken />,
+      Fixed: () => <SnowmanDresser broken={false} />,
     },
   ],
 }

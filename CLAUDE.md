@@ -151,6 +151,8 @@ for the frame. CSS `:focus` on the iframe element does not work for this in Chro
   (`.Mui-focusVisible`) and links (`a:focus-visible`, excluding links rendered as MUI buttons). The
   navigation buttons on the purple app bar override it to `currentColor` (white). Don't use
   `currentColor` elsewhere: contained buttons have white text, so the ring would be invisible.
+  Buttons in a `ToggleButtonGroup` have the ring inside them (negative offset), white on the
+  selected one, because an outer ring would disappear against a selected neighbor.
 - **Labelled checkboxes, radios and switches** (`FormControlLabel`) get the focus ring around the
   control and its label together (`:has(.Mui-focusVisible)`), and the control's own ring is
   removed. Otherwise the 2px offset ring overlaps the label text.
@@ -222,7 +224,7 @@ Don't try to open a browser; describe what to check instead.
 ## Status and next steps
 
 - Done: the shell, and examples for 1.1.1, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.10, 1.4.11, 1.4.12, 1.4.13, 2.1.1, 2.1.2, 2.1.4, 2.2.1, 2.2.2, 2.3.1 (a static brightness graph and table, never real flashing),
-  2.4.1, 2.4.2, 3.1.1 and 4.1.2. (4.1.1 Parsing
+  2.4.1, 2.4.2, 2.4.3, 3.1.1 and 4.1.2. (4.1.1 Parsing
   is obsolete and was removed in WCAG 2.2.)
 - In progress: covering every A and AA criterion in WCAG order, one criterion at a time. 1.2
   (audio and video) is skipped for now, because it needs media files.

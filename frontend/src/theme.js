@@ -65,12 +65,18 @@ const theme = createTheme({
             color: '#ffffff',
           },
           '@media (hover: hover)': { '&.Mui-selected:hover': { backgroundColor: lightPurple } },
+          // Buttons in a group touch each other, so a ring outside one would land on the next
+          // and disappear against a selected neighbor. The ring is drawn inside instead, in
+          // white on the purple of a selected button.
+          '&.MuiToggleButtonGroup-grouped.Mui-focusVisible': { outlineOffset: '-5px' },
+          '&.Mui-selected.Mui-focusVisible': { outlineColor: '#ffffff' },
           [forcedColors]: {
             '&.Mui-selected, &.Mui-selected:hover': {
               forcedColorAdjust: 'none',
               backgroundColor: 'Highlight',
               color: 'HighlightText',
             },
+            '&.Mui-selected.Mui-focusVisible': { outlineColor: 'HighlightText' },
           },
         },
       },
