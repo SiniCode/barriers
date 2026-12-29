@@ -1,6 +1,7 @@
 import CatEditor from '../examples/CatEditor.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
+import MonsterDating from '../examples/MonsterDating.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
 import PetRockEmporium from '../examples/PetRockEmporium.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
@@ -221,6 +222,23 @@ const operable = {
         'MUI Popover, Menu and Dialog move focus into the content that opens and return it when the content closes. Popper does neither, so with Popper the developer has to manage focus. Another common way to fail this criterion is a positive tabIndex. Elements with a positive tabIndex come first in the focus order of the whole page, before everything without one, so numbering a few fields to fix their order usually breaks the order of everything else. Usually the best approach is to put the elements in the right order in the code instead, and use only tabIndex 0 or -1.',
       Broken: () => <SnowmanDresser broken />,
       Fixed: () => <SnowmanDresser broken={false} />,
+    },
+    {
+      id: 'link-purpose-in-context',
+      sc: '2.4.4',
+      title: 'Link Purpose (In Context)',
+      level: 'A',
+      criterion:
+        'The purpose of each link can be determined from the link text alone or from the link text together with its programmatically determined link context, except where the purpose of the link would be ambiguous to users in general.',
+      description:
+        'Each monster on this dating app has a card with an introduction and a "Read more" link to the profile details. On screen it is clear which card a link belongs to, but in the failing version nothing in the code says so: the link is not in the same paragraph, list item or table cell as the monster\'s name, and no heading before it names the monster. Screen reader users who move from link to link, or open a list of all links, hear "Read more" three times and cannot tell which is which. They have to go back and read the text around each link, and so do people who cannot see much of the card at once, for example when using a screen magnifier.',
+      howToTest:
+        'Move through the example with the Tab key while using a screen reader, or check the names of the links in the accessibility tree of the browser\'s developer tools. In the failing version the three profile links are all called "Read more". In the fixed version each one also names the monster.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html',
+      note:
+        'For level AA, context is enough: "Read more" would pass with a heading that names the monster before each link, or with a list item holding both the name and the link. The fixed version goes further and follows best practice: the link text makes sense on its own, which level AAA asks for in 2.4.9 Link Purpose (Link Only). In the failing version only the layout shows which parts belong to the same card, which can also be seen as a failure of 1.3.1 Info and Relationships. The fixed version marks up the cards as a list. Automated tools such as axe do not find this failure.',
+      Broken: () => <MonsterDating vague />,
+      Fixed: () => <MonsterDating vague={false} />,
     },
   ],
 }
