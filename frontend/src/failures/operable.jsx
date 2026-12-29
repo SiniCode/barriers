@@ -1,4 +1,5 @@
 import CatEditor from '../examples/CatEditor.jsx'
+import DepartmentStore from '../examples/DepartmentStore.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
@@ -236,9 +237,26 @@ const operable = {
         'Move through the example with the Tab key while using a screen reader, or check the names of the links in the accessibility tree of the browser\'s developer tools. In the failing version the three profile links are all called "Read more". In the fixed version each one also names the monster.',
       understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html',
       note:
-        'For level AA, context is enough: "Read more" would pass with a heading that names the monster before each link, or with a list item holding both the name and the link. The fixed version goes further and follows best practice: the link text makes sense on its own, which level AAA asks for in 2.4.9 Link Purpose (Link Only). In the failing version only the layout shows which parts belong to the same card, which can also be seen as a failure of 1.3.1 Info and Relationships. The fixed version marks up the cards as a list. Automated tools such as axe do not find this failure.',
+        'For level AA, context is enough: "Read more" would pass with a heading that names the monster before each link, or with a list item holding both the name and the link. The fixed version goes further and follows best practice: the link text makes sense on its own, which level AAA asks for in 2.4.9 Link Purpose (Link Only). In the failing version only the layout shows which parts belong to the same card, which can also be seen as a failure of 1.3.1 Info and Relationships. The fixed version marks up the cards as a list.',
       Broken: () => <MonsterDating vague />,
       Fixed: () => <MonsterDating vague={false} />,
+    },
+    {
+      id: 'multiple-ways',
+      sc: '2.4.5',
+      title: 'Multiple Ways',
+      level: 'AA',
+      criterion:
+        'More than one way is available to locate a Web page within a set of Web pages except where the Web Page is the result of, or a step in, a process.',
+      description:
+        'This department store has a page for each product. In the failing version the only way to reach one is to choose a category and then the product. If you guess a different category from the one the store chose, you have to try them one by one and read through their products. That is slow and tiring for keyboard and switch device users and for people who use a screen reader or screen magnifier, and it can be too much for people with memory or attention difficulties. Another way to find pages, such as a search, lets each person use the one that suits them.',
+      howToTest:
+        'Find a ball in the store. In the failing version you have to guess its category. In the fixed version you can also type "ball" in the search field and press Enter.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html',
+      note:
+        'The ball is under Pets, although Toys and Outdoors are just as good guesses. Better category names would not fix the failure: any grouping will surprise someone. A search is only one option for the second way. Pages that are steps in a process, such as a checkout, are exempt. This criterion concerns a set of web pages, and the pages here are only views inside the example, so strictly this does not fail 2.4.5, but a real website built like this would fail. Automated tools such as axe do not find this failure.',
+      Broken: () => <DepartmentStore search={false} />,
+      Fixed: () => <DepartmentStore search />,
     },
   ],
 }

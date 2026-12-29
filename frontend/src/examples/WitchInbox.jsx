@@ -6,11 +6,11 @@ import {
   ButtonBase,
   FormControlLabel,
   Switch,
-  TextField,
   Typography,
 } from '@mui/material'
 import { visuallyHidden } from '@mui/utils'
 import StarIcon from '@mui/icons-material/Star'
+import SearchField from '../components/SearchField.jsx'
 
 const initialMessages = [
   { id: 1, sender: 'Coven Committee', subject: 'Full moon meeting: please bring a snack' },
@@ -130,8 +130,7 @@ const WitchInbox = ({ canTurnOff }) => {
     if (action) runAction(action)
   }
 
-  const handleSearch = (event) => {
-    const newQuery = event.target.value
+  const handleSearch = (newQuery) => {
     const found = messages.filter((item) => item.folder === 'inbox' && matches(item, newQuery))
     setQuery(newQuery)
     setStatus(`Messages shown: ${found.length}.`)
@@ -171,12 +170,9 @@ const WitchInbox = ({ canTurnOff }) => {
       )}
 
       <Box sx={{ maxWidth: '36rem' }}>
-        <TextField
+        <SearchField
           label="Search messages"
-          type="search"
-          size="small"
           fullWidth
-          autoComplete="off"
           value={query}
           onChange={handleSearch}
           sx={{ mt: 1, mb: 2 }}
