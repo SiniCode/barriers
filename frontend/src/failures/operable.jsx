@@ -3,6 +3,7 @@ import DepartmentStore from '../examples/DepartmentStore.jsx'
 import DinosaurMuseum from '../examples/DinosaurMuseum.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import FlowerMemory from '../examples/FlowerMemory.jsx'
+import FrogHoliday from '../examples/FrogHoliday.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
@@ -311,6 +312,24 @@ const operable = {
         'The fix is the CSS property scroll-padding on the scrolling element, here as tall as the slices. When the whole page scrolls under a sticky header, set it on the html element. Level AA asks only that the focused component is not entirely hidden, so a checkbox that is partly behind the bread would pass. Level AAA asks that no part of it is hidden, in 2.4.12 Focus Not Obscured (Enhanced). Automated tools such as axe do not find this failure.',
       Broken: () => <SandwichBuilder obscured />,
       Fixed: () => <SandwichBuilder obscured={false} />,
+    },
+    {
+      id: 'pointer-gestures',
+      sc: '2.5.1',
+      title: 'Pointer Gestures',
+      level: 'A',
+      criterion:
+        'All functionality that uses multipoint or path-based gestures for operation can be operated with a single pointer without a path-based gesture, unless a multipoint or path-based gesture is essential.',
+      description:
+        'In the failing version of this frog photo carousel, a mouse or touch screen user can change the photo only by swiping. There is nothing to click or tap. A swipe is a path-based gesture: the direction of the movement matters, not only where it starts and ends. That can be difficult or impossible for people who use a head pointer, eye gaze or a mouth stick, or who have tremor or other limits in hand movement. The photos can also be changed with the arrow keys to meet criterion 2.1.1 Keyboard, but that does not help someone who only has a pointer.',
+      howToTest:
+        'Use a mouse or a touch screen. Try to see all the photos by only clicking or tapping, without dragging or swiping. In the failing version you cannot get past the first photo without swiping the photo sideways (with a mouse, hold the button down and drag). In the fixed version the Previous photo and Next photo buttons do the same with a single click or tap.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html',
+      note:
+        'A gesture in which only the start and end points matter, such as dragging an item to a new place, belongs to 2.5.7 Dragging Movements instead. Gestures that the browser provides itself, such as scrolling the page or pinching to zoom it, are not covered. Automated tools such as axe do not find this failure.',
+      screenReaderModes: false,
+      Broken: () => <FrogHoliday swipeOnly />,
+      Fixed: () => <FrogHoliday swipeOnly={false} />,
     },
   ],
 }
