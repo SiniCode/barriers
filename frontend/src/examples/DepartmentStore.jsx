@@ -24,8 +24,6 @@ import SearchField from '../components/SearchField.jsx'
 const drawnIcon = (name) =>
   createSvgIcon(<path fillRule="evenodd" d={productIcons[name]} />, name)
 
-// There is only one ball in the store, and no other product name or description may contain
-// the word, so that searching for it gives one result.
 const categories = [
   {
     name: 'Bathroom',
@@ -204,7 +202,6 @@ const DepartmentStore = ({ search }) => {
       id={storeId}
       sx={{ border: 1, borderColor: 'grey.600', borderRadius: 2, overflow: 'hidden' }}
     >
-      {/* Light, so that the purple focus ring stays visible on it */}
       <Box
         sx={{
           display: 'flex',

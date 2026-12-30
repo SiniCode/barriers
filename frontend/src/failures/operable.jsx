@@ -1,5 +1,6 @@
 import CatEditor from '../examples/CatEditor.jsx'
 import DepartmentStore from '../examples/DepartmentStore.jsx'
+import DinosaurMuseum from '../examples/DinosaurMuseum.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
@@ -257,6 +258,22 @@ const operable = {
         'The ball is under Pets, although Toys and Outdoors are just as good guesses. Better category names would not fix the failure: any grouping will surprise someone. A search is only one option for the second way. Pages that are steps in a process, such as a checkout, are exempt. This criterion concerns a set of web pages, and the pages here are only views inside the example, so strictly this does not fail 2.4.5, but a real website built like this would fail. Automated tools such as axe do not find this failure.',
       Broken: () => <DepartmentStore search={false} />,
       Fixed: () => <DepartmentStore search />,
+    },
+    {
+      id: 'headings-and-labels',
+      sc: '2.4.6',
+      title: 'Headings and Labels',
+      level: 'AA',
+      criterion: 'Headings and labels describe topic or purpose.',
+      description:
+        'This museum page has playful headings and a ticket price calculator. In the failing version the headings do not say what their sections are about, and both fields of the calculator ask "How many?" next to a big or a small dinosaur, without saying that they mean adults and children. Everyone has to read or guess their way through. It is hardest for screen reader users who jump from heading to heading or from field to field, and for people with cognitive or learning disabilities.',
+      howToTest:
+        'Using only the headings, try to find out when the museum is open and where you can eat. Then calculate the price for two adults and one child. With a screen reader, list the headings or move through them, and move to the fields with the Tab key.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html',
+      note:
+        'The headings are real headings and the fields are properly labelled in both versions: only the wording fails. In the failing version the dinosaurs carry information, so they have text alternatives. In the fixed version the label text says it all, so they are decorative and hidden from screen readers. Missing headings or labels would be failures of other criteria, such as 1.3.1 Info and Relationships or 3.3.2 Labels or Instructions. Automated tools cannot judge whether a heading or label is descriptive.',
+      Broken: () => <DinosaurMuseum vague />,
+      Fixed: () => <DinosaurMuseum vague={false} />,
     },
   ],
 }
