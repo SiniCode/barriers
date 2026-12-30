@@ -2,6 +2,7 @@ import CatEditor from '../examples/CatEditor.jsx'
 import DepartmentStore from '../examples/DepartmentStore.jsx'
 import DinosaurMuseum from '../examples/DinosaurMuseum.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
+import FlowerMemory from '../examples/FlowerMemory.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
@@ -274,6 +275,23 @@ const operable = {
         'The headings are real headings and the fields are properly labelled in both versions: only the wording fails. In the failing version the dinosaurs carry information, so they have text alternatives. In the fixed version the label text says it all, so they are decorative and hidden from screen readers. Missing headings or labels would be failures of other criteria, such as 1.3.1 Info and Relationships or 3.3.2 Labels or Instructions. Automated tools cannot judge whether a heading or label is descriptive.',
       Broken: () => <DinosaurMuseum vague />,
       Fixed: () => <DinosaurMuseum vague={false} />,
+    },
+    {
+      id: 'focus-visible',
+      sc: '2.4.7',
+      title: 'Focus Visible',
+      level: 'AA',
+      criterion:
+        'Any keyboard operable user interface has a mode of operation where the keyboard focus indicator is visible.',
+      description:
+        "This memory game can be played with a keyboard, but in the failing version you cannot see where you are. The cards have no focus indicator, because their outline was removed with CSS, often done when a designer dislikes the ring. The 12 cards switch relies on MUI's default indicator, a soft ripple in the color of the switch's knob: when the switch is off, that is white on a white page. Sighted people who use a keyboard or a switch device cannot tell which card or control Enter or Space will act on, so they have to guess.",
+      howToTest:
+        'Put your mouse aside. Move with Tab and Shift+Tab, turn cards with Enter or Space, and toggle the switch with Space. Try to turn over a particular card, such as the second one in the bottom row. In the failing version you cannot see which card has focus, and the focus almost disappears on the switch. The New game button keeps its focus ring in both versions for comparison.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html',
+      note:
+        "The ripple of a switch that is on is a faint purple, which may be enough for this criterion, because level AA does not say how strong the indicator has to be. It is still hard to see, and with reduced motion this website hides ripples altogether. MUI components do not all have a clear focus indicator by default, so each one needs to be checked with a keyboard. Browsers draw a focus indicator of their own on plain HTML links, buttons and form fields, but most MUI controls remove or hide it and rely on their own styles. A correctly styled indicator can also be hidden by something around it: a container with overflow: hidden, often used to round the corners of a card, cuts off an outline drawn outside an element that fills it. The fixed version uses the focus ring of this website's theme. Automated tools such as axe do not find this failure.",
+      Broken: () => <FlowerMemory broken />,
+      Fixed: () => <FlowerMemory broken={false} />,
     },
   ],
 }
