@@ -8,6 +8,7 @@ import MonsterDating from '../examples/MonsterDating.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
 import PetRockEmporium from '../examples/PetRockEmporium.jsx'
 import RollDieExample from '../examples/RollDieExample.jsx'
+import SandwichBuilder from '../examples/SandwichBuilder.jsx'
 import SnowmanDresser from '../examples/SnowmanDresser.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 import WizardTabs from '../examples/WizardTabs.jsx'
@@ -292,6 +293,24 @@ const operable = {
         "The ripple of a switch that is on is a faint purple, which may be enough for this criterion, because level AA does not say how strong the indicator has to be. It is still hard to see, and with reduced motion this website hides ripples altogether. MUI components do not all have a clear focus indicator by default, so each one needs to be checked with a keyboard. Browsers draw a focus indicator of their own on plain HTML links, buttons and form fields, but most MUI controls remove or hide it and rely on their own styles. A correctly styled indicator can also be hidden by something around it: a container with overflow: hidden, often used to round the corners of a card, cuts off an outline drawn outside an element that fills it. The fixed version uses the focus ring of this website's theme. Automated tools such as axe do not find this failure.",
       Broken: () => <FlowerMemory broken />,
       Fixed: () => <FlowerMemory broken={false} />,
+    },
+    {
+      id: 'focus-not-obscured-minimum',
+      sc: '2.4.11',
+      title: 'Focus Not Obscured (Minimum)',
+      level: 'AA',
+      criterion:
+        'When a user interface component receives keyboard focus, the component is not entirely hidden due to author-created content.',
+      description:
+        'In this sandwich builder the two slices of bread stay in place at the top and bottom while the fillings scroll between them. In the failing version, keyboard focus moves behind the bread: the browser sees that the focused checkbox is inside the scrolling area and does not scroll, although the checkbox is completely covered. Sighted people who use a keyboard or a switch device cannot see where they are or what Space will tick. Sticky headers, footers and cookie banners cause the same problem on many websites.',
+      howToTest:
+        'Put your mouse aside. Move into the sandwich with Tab, keep pressing Tab down the fillings and then go back up with Shift+Tab. In the failing version focus keeps disappearing behind the bread in both directions. In the fixed version the list scrolls so that the focused filling is always between the slices.',
+      understandingUrl:
+        'https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html',
+      note:
+        'The fix is the CSS property scroll-padding on the scrolling element, here as tall as the slices. When the whole page scrolls under a sticky header, set it on the html element. Level AA asks only that the focused component is not entirely hidden, so a checkbox that is partly behind the bread would pass. Level AAA asks that no part of it is hidden, in 2.4.12 Focus Not Obscured (Enhanced). Automated tools such as axe do not find this failure.',
+      Broken: () => <SandwichBuilder obscured />,
+      Fixed: () => <SandwichBuilder obscured={false} />,
     },
   ],
 }
