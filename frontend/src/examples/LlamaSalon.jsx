@@ -323,7 +323,9 @@ const LlamaSalon = ({ onPress }) => {
       >
         {/* The style card comes first, so screen reader users hear the goal before the tufts */}
         <Box sx={column}>
-          <Typography sx={{ fontWeight: 700 }}>Style card: {customer.style}</Typography>
+          <Typography component="h5" sx={{ fontWeight: 700 }}>
+            Style card: {customer.style}
+          </Typography>
           <Box sx={drawingFrame}>
             <StyleCard customer={customer} />
           </Box>
@@ -332,7 +334,9 @@ const LlamaSalon = ({ onPress }) => {
         </Box>
 
         <Box sx={column}>
-          <Typography sx={{ fontWeight: 700 }}>Customer: {customer.name}</Typography>
+          <Typography component="h5" sx={{ fontWeight: 700 }}>
+            Customer: {customer.name}
+          </Typography>
           {/* The tufts are placed in percentages of the square inside the border */}
           <Box sx={drawingFrame}>
             <Box sx={{ position: 'relative', aspectRatio: '1' }}>
