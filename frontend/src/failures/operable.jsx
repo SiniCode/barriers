@@ -5,6 +5,7 @@ import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import FlowerMemory from '../examples/FlowerMemory.jsx'
 import FrogHoliday from '../examples/FrogHoliday.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
+import LlamaSalon from '../examples/LlamaSalon.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
 import PenguinStation from '../examples/PenguinStation.jsx'
 import PetRockEmporium from '../examples/PetRockEmporium.jsx'
@@ -330,6 +331,38 @@ const operable = {
       screenReaderModes: false,
       Broken: () => <FrogHoliday swipeOnly />,
       Fixed: () => <FrogHoliday swipeOnly={false} />,
+    },
+    {
+      id: 'pointer-cancellation',
+      sc: '2.5.2',
+      title: 'Pointer Cancellation',
+      level: 'A',
+      criterion:
+        'For functionality that can be operated using a single pointer, at least one of the following is true:',
+      criterionList: [
+        {
+          term: 'No Down-Event',
+          text: 'The down-event of the pointer is not used to execute any part of the function;',
+        },
+        {
+          term: 'Abort or Undo',
+          text: 'Completion of the function is on the up-event, and a mechanism is available to abort the function before completion or to undo the function after completion;',
+        },
+        {
+          term: 'Up Reversal',
+          text: 'The up-event reverses any outcome of the preceding down-event;',
+        },
+        { term: 'Essential', text: 'Completing the function on the down-event is essential.' },
+      ],
+      description:
+        'In the failing version of this llama hair salon, a tuft of wool is cut off as soon as a mouse button or a finger goes down on it. You cannot slide away to call it off, and a snip cannot be undone because hair does not grow back. The "Peek at hint" button has the same kind of problem: pressing it shows the hint, but releasing it does not hide it again, so an accidental press spoils the puzzle. This affects people who often touch the wrong thing, for example because of tremor, limited dexterity or low vision, and anyone who starts to scroll a touch screen with a finger on a tuft.',
+      howToTest:
+        'Use a mouse or a touch screen. Press on a tuft, slide off it while still holding, and release. Then do the same with "Peek at hint". In the failing version the tuft is gone and the hint stays visible. In the fixed version the tuft stays and the hint is hidden. On a touch screen, also try scrolling the page with your finger starting on a tuft. On a touchpad, press the pad down until it clicks. A tap sends the press and release together.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html',
+      note:
+        'The two fixes meet different conditions. A tuft is cut by the click event, which happens only when the press is released on the same tuft (No Down-Event). The hint still appears on the press, but the release takes it away (Up Reversal). The criterion is about pointers only: in both versions a keyboard press works as usual. Automated tools such as axe do not find this failure.',
+      Broken: () => <LlamaSalon onPress />,
+      Fixed: () => <LlamaSalon onPress={false} />,
     },
   ],
 }
