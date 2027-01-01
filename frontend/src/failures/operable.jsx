@@ -3,6 +3,7 @@ import DepartmentStore from '../examples/DepartmentStore.jsx'
 import DinosaurMuseum from '../examples/DinosaurMuseum.jsx'
 import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import FlowerMemory from '../examples/FlowerMemory.jsx'
+import ForestView from '../examples/ForestView.jsx'
 import FrogHoliday from '../examples/FrogHoliday.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import LlamaSalon from '../examples/LlamaSalon.jsx'
@@ -381,6 +382,33 @@ const operable = {
         'Having the visible label at the start of the name is best practice, but it is not strictly required: the criterion only asks that the name contains the text. Some voice control programs are more forgiving than the pretend one here, but you cannot count on it.',
       Broken: () => <WormLineUp broken />,
       Fixed: () => <WormLineUp broken={false} />,
+    },
+    {
+      id: 'motion-actuation',
+      sc: '2.5.4',
+      title: 'Motion Actuation',
+      level: 'A',
+      criterion:
+        'Functionality that can be operated by device motion or user motion can also be operated by user interface components and responding to the motion can be disabled to prevent accidental actuation, except when:',
+      criterionList: [
+        {
+          term: 'Supported Interface',
+          text: 'The motion is used to operate functionality through an accessibility supported interface;',
+        },
+        {
+          term: 'Essential',
+          text: 'The motion is essential for the function and doing so would invalidate the activity.',
+        },
+      ],
+      description:
+        'This forest is wider than the picture, and you look around it by turning your phone, as if the screen were a window. In the failing version turning the device is the only way to look around, and it cannot be turned off. People whose phone is mounted on a wheelchair, or who cannot move it in a controlled way, never see the animals. People who turn around while holding the phone, or ride in a bus that turns a corner, may change the view by accident, and so may people with involuntary movements.',
+      howToTest:
+        'Open this page on a phone, hold it upright and turn it to the left and right. On a computer, you can use Chrome DevTools: Press the three dots (Customize and control DevTools), select More tools and then Sensors under it. For orientation, select Custom orientation, keep beta at 90 and change gamma to 30 (left), 0 and -30 (right). In the failing version there is no other way to change the view. In the fixed version use the buttons, and turn "Motion controls" off to keep the view still.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html',
+      note:
+        'Without sensors, as on most desktop computers, nothing happens in the failing version. It also fails 2.1.1 Keyboard, because there is nothing to operate with a keyboard. Sensors work only on pages loaded over HTTPS or from localhost, and the site has to have permission to use them.',
+      Broken: () => <ForestView broken />,
+      Fixed: () => <ForestView broken={false} />,
     },
   ],
 }
