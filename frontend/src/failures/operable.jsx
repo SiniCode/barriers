@@ -14,6 +14,7 @@ import SandwichBuilder from '../examples/SandwichBuilder.jsx'
 import SnowmanDresser from '../examples/SnowmanDresser.jsx'
 import WitchInbox from '../examples/WitchInbox.jsx'
 import WizardTabs from '../examples/WizardTabs.jsx'
+import WormLineUp from '../examples/WormLineUp.jsx'
 
 const operable = {
   path: 'operable',
@@ -363,6 +364,23 @@ const operable = {
         'The two fixes meet different conditions. A tuft is cut by the click event, which happens only when the press is released on the same tuft (No Down-Event). The hint still appears on the press, but the release takes it away (Up Reversal). The criterion is about pointers only: in both versions a keyboard press works as usual. Automated tools such as axe do not find this failure.',
       Broken: () => <LlamaSalon onPress />,
       Fixed: () => <LlamaSalon onPress={false} />,
+    },
+    {
+      id: 'label-in-name',
+      sc: '2.5.3',
+      title: 'Label in Name',
+      level: 'A',
+      criterion:
+        'For user interface components with labels that include text or images of text, the name contains the text that is presented visually.',
+      description:
+        'In the failing version of this gummy worm puzzle, the buttons show "Move up" and "Move down", but their accessible names are like "Move Alfie up" and "Move Alfie down". The worm\'s name splits the visible text in two. People who use voice control say what they see, such as "click Move up", so the software may not find the button. People who both see the screen and use a screen reader also hear something different from what they read.',
+      howToTest:
+        'Use the pretend voice control below the worms: finish the command to read "Click Move down" and press Enter. In the failing version nothing matches. In the fixed version the matching buttons get numbers, and "Click 1" presses the first of them. With voice control software, try saying "click Move up". With a screen reader, move to a button and compare what you hear with what you see.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html',
+      note:
+        'Having the visible label at the start of the name is best practice, but it is not strictly required: the criterion only asks that the name contains the text. Some voice control programs are more forgiving than the pretend one here, but you cannot count on it.',
+      Broken: () => <WormLineUp broken />,
+      Fixed: () => <WormLineUp broken={false} />,
     },
   ],
 }
