@@ -5,6 +5,7 @@ import FestivalTrailer from '../examples/FestivalTrailer.jsx'
 import FlowerMemory from '../examples/FlowerMemory.jsx'
 import ForestView from '../examples/ForestView.jsx'
 import FrogHoliday from '../examples/FrogHoliday.jsx'
+import GiraffePuzzle from '../examples/GiraffePuzzle.jsx'
 import GhostTest from '../examples/GhostTest.jsx'
 import LlamaSalon from '../examples/LlamaSalon.jsx'
 import MonsterDating from '../examples/MonsterDating.jsx'
@@ -409,6 +410,24 @@ const operable = {
         'Without sensors, as on most desktop computers, nothing happens in the failing version. It also fails 2.1.1 Keyboard, because there is nothing to operate with a keyboard. Sensors work only on pages loaded over HTTPS or from localhost, and the site has to have permission to use them.',
       Broken: () => <ForestView broken />,
       Fixed: () => <ForestView broken={false} />,
+    },
+    {
+      id: 'dragging-movements',
+      sc: '2.5.7',
+      title: 'Dragging Movements',
+      level: 'AA',
+      criterion:
+        'All functionality that uses a dragging movement for operation can be achieved by a single pointer without dragging, unless dragging is essential or the functionality is determined by the user agent and not modified by the author.',
+      description:
+        'In the failing version of this picture puzzle, a mouse or touch screen user can move a strip only by dragging it. Dragging means pressing down, holding while moving to the right place, and then releasing. That can be difficult or impossible for people who use a head pointer, eye gaze or a trackball, or who have tremor or other limits in hand movement. The strips can also be moved with the arrow keys to meet criterion 2.1.1 Keyboard, but that does not help someone who only has a pointer.',
+      howToTest:
+        'Use a mouse or a touch screen. Try to finish the picture by only clicking or tapping, without dragging. In the failing version nothing moves. In the fixed version the up and down buttons next to each strip move it with a single click or tap. With a screen reader, read the description of each strip and solve the puzzle from the clues.',
+      understandingUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html',
+      note:
+        'Keyboard support is not enough for this criterion, because not every pointer user can use a keyboard. The buttons do not replace dragging, which still works in the fixed version.',
+      screenReaderModes: true,
+      Broken: () => <GiraffePuzzle broken />,
+      Fixed: () => <GiraffePuzzle broken={false} />,
     },
   ],
 }
